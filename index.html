@@ -554,7 +554,8 @@
         const val = select.value;
         if(!val) return;
         const parts = val.split('|');
-        createPowerCard(parts[0], parseInt(parts[1]), parts[2], parts[3] || 'grad', containerId, '', null, isEquip);
+        const autoDesc = (window.DESCRICOES && window.DESCRICOES[parts[0]]) ? window.DESCRICOES[parts[0]] : '';
+        createPowerCard(parts[0], parseInt(parts[1]), parts[2], parts[3] || 'grad', containerId, autoDesc, null, isEquip);
         select.value = "";
     }
 
