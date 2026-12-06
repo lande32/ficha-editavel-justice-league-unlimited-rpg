@@ -46,7 +46,7 @@
         </div>
         
         <div>
-            <label style="text-align: right; margin-bottom: 5px;">NÍVEL DE AMEAÇA</label>
+            <label style="text-align: right; margin-bottom: 5px;">TIER DO HERÓI</label>
             <div class="tier-selector">
                 <div class="tier-btn active" onclick="setTier(this, 'D')">D</div>
                 <div class="tier-btn" onclick="setTier(this, 'C')">C</div>
@@ -68,25 +68,42 @@
             <label>ORIGEM</label>
             <select id="origin" onchange="applyOriginLogic()">
                 <option value="">-- SELECIONE --</option>
-                <option value="Humano">Humano</option>
-                <option value="Meta-Humano">Meta-Humano</option>
-                <option value="Kryptoniano">Kryptoniano</option>
-                <option value="Amazona">Amazona</option>
-                <option value="Atlante">Atlante</option>
-                <option value="Alienígena">Alienígena</option>
-                <option value="Tecnológico">Tecnológico</option>
+                <option value="Amazona">Amazona (Pág. 54)</option>
+                <option value="Atlante">Atlante (Pág. 54)</option>
+                <option value="Clone">Clone (Pág. 54)</option>
+                <option value="Construto">Construto (Pág. 55)</option>
+                <option value="Homo Magi">Homo Magi (Pág. 55)</option>
+                <option value="Humano">Humano (Pág. 55)</option>
+                <option value="Kryptoniano">Kryptoniano (Pág. 56)</option>
+                <option value="Marciano">Marciano (Pág. 56)</option>
+                <option value="Meta-Animal">Meta-Animal (Pág. 57)</option>
+                <option value="Metahumano">Metahumano (Pág. 57)</option>
+                <option value="Mítico">Mítico (Pág. 57)</option>
+                <option value="Novo Deus">Novo Deus (Pág. 58)</option>
+                <option value="Velocista">Velocista (Pág. 58)</option>
+                <option value="Tamaraneano">Tamaraneano (Pág. 59)</option>
+                <option value="Thanagariano">Thanagariano (Pág. 59)</option>
             </select>
         </div>
         <div class="input-group">
             <label>ARQUÉTIPO</label>
             <select id="archetype">
                 <option value="">-- SELECIONE --</option>
-                <option value="Campeão do Amanhã">Campeão do Amanhã</option>
-                <option value="Cavaleiro das Trevas">Cavaleiro das Trevas</option>
-                <option value="Gênio">Gênio</option>
-                <option value="Herdeiro do Manto">Herdeiro do Manto</option>
-                <option value="Forasteiro">Forasteiro</option>
-                <option value="Guerreiro">Guerreiro</option>
+                <option value="O Anti-Herói">O Anti-Herói (Pág. 60)</option>
+                <option value="Avatar Escolhido">Avatar Escolhido (Pág. 61)</option>
+                <option value="Campeão do Amanhã">Campeão do Amanhã (Pág. 61)</option>
+                <option value="Cavaleiro das Trevas">Cavaleiro das Trevas (Pág. 62)</option>
+                <option value="O Detetive">O Detetive (Pág. 62)</option>
+                <option value="Emissário da Paz">Emissário da Paz (Pág. 63)</option>
+                <option value="Enfurecido">Enfurecido (Pág. 64)</option>
+                <option value="O Gênio">O Gênio (Pág. 65)</option>
+                <option value="Herdeiro do Manto">Herdeiro do Manto (Pág. 65)</option>
+                <option value="O Nobre">O Nobre (Pág. 65)</option>
+                <option value="O Novato">O Novato (Pág. 66)</option>
+                <option value="O Performista">O Performista (Pág. 67)</option>
+                <option value="O Revolucionário">O Revolucionário (Pág. 67)</option>
+                <option value="Soldado da Causa">Soldado da Causa (Pág. 68)</option>
+                <option value="O Viajante">O Viajante (Pág. 69)</option>
             </select>
         </div>
         <div class="input-group"><label>JOGADOR</label><input type="text" id="player"></div>
@@ -100,7 +117,7 @@
     </div>
 
     <h2>ATRIBUTOS (5 PAX p/ +3)</h2>
-    <p style="color:#666; font-size:0.8rem; margin-top:-10px; margin-bottom:20px;">* Base aumenta de 3 em 3. Use Bônus para valores de Origem/Itens.</p>
+    <p style="color:#666; font-size:0.8rem; margin-top:-10px; margin-bottom:20px;">* Base aumenta de 3 em 3. Use Bônus para valores de Origem/Poderes/Itens.</p>
     <div class="grid-6">
         <div class="stat-box"><label>POTÊNCIA</label><div class="stat-split"><div><span class="stat-label-small">Base</span><input type="number" id="pot_base" class="attr-base" value="0" step="3" min="0" oninput="calcPax()"></div><div><span class="stat-label-small">Bônus</span><input type="number" id="pot_bonus" class="attr-bonus" value="0" oninput="calcPax()"></div></div><span id="pot_total" class="stat-total">0</span><span class="limit-text">LIMITE!</span></div>
         <div class="stat-box"><label>PRECISÃO</label><div class="stat-split"><div><span class="stat-label-small">Base</span><input type="number" id="prec_base" class="attr-base" value="0" step="3" min="0" oninput="calcPax()"></div><div><span class="stat-label-small">Bônus</span><input type="number" id="prec_bonus" class="attr-bonus" value="0" oninput="calcPax()"></div></div><span id="prec_total" class="stat-total">0</span><span class="limit-text">LIMITE!</span></div>
@@ -110,68 +127,159 @@
         <div class="stat-box"><label>ESPÍRITO</label><div class="stat-split"><div><span class="stat-label-small">Base</span><input type="number" id="esp_base" class="attr-base" value="0" step="3" min="0" oninput="calcPax()"></div><div><span class="stat-label-small">Bônus</span><input type="number" id="esp_bonus" class="attr-bonus" value="0" oninput="calcPax()"></div></div><span id="esp_total" class="stat-total">0</span><span class="limit-text">LIMITE!</span></div>
     </div>
 
-    <h2>PODERES & HABILIDADES</h2>
+    <h2>PODERES, ARQUÉTIPOS, CONHECIMENTOS & TRAÇOS</h2>
     <div class="add-bar">
         <select id="powerSelect" style="flex: 3;">
             <option value="">-- SELECIONE UMA HABILIDADE --</option>
-            <optgroup label="Arquétipos">
-                <option value="Presença Inspiradora (Campeão)|3|Pág. 17|Action">Presença Inspiradora</option>
-                <option value="Ninguém Fica Para Trás (Campeão)|0|Pág. 17|Action">Ninguém Fica Para Trás</option>
-                <option value="Heroísmo Clássico (Campeão)|0|Pág. 17|Action">Heroísmo Clássico</option>
-                <option value="Verdade e Justiça (Campeão)|4|Pág. 17|Action">Verdade e Justiça</option>
-                <option value="Eu Sou a Noite (Cavaleiro)|0|Pág. 17|Action">Eu Sou a Noite</option>
-                <option value="Cinto de Utilidades (Cavaleiro)|3|Pág. 17|Action">Cinto de Utilidades</option>
-                <option value="Preparo (Cavaleiro)|0|Pág. 17|Action">Preparo</option>
-                <option value="Xeque-Mate (Gênio)|0|Pág. 18|Action">Xeque-Mate</option>
-                <option value="É Trivial! (Gênio)|0|Pág. 18|Action">É Trivial!</option>
-                <option value="Blablálogia (Gênio)|0|Pág. 18|Action">Blablálogia</option>
-                <option value="Estilo Novo! (Herdeiro)|0|Pág. 18|Action">Estilo Novo!</option>
-                <option value="Honrar o Manto (Herdeiro)|0|Pág. 18|Action">Honrar o Manto</option>
-                <option value="Passos Ancestrais (Herdeiro)|0|Pág. 18|Action">Passos Ancestrais</option>
-                <option value="Peso do Símbolo (Herdeiro)|3|Pág. 18|Action">Peso do Símbolo</option>
+            <optgroup label="Arquétipos: O Anti-Herói (Pág. 60-61)">
+                <option value="Amigo de um Amigo (Anti-Herói)|0|Pág. 60|Action">Amigo de um Amigo</option>
+                <option value="Jogo Sujo (Anti-Herói)|0|Pág. 61|Action">Jogo Sujo</option>
+                <option value="Eu Sigo Outras Regras (Anti-Herói)|0|Pág. 61|Action">Eu Sigo Outras Regras</option>
+                <option value="Lobo Solitário (Anti-Herói)|0|Pág. 61|Action">Lobo Solitário</option>
             </optgroup>
-            <optgroup label="Super Poderes">
-                <option value="Campo de Força|3|Pág. 20">Campo de Força (3 PAX/Grau)</option>
-                <option value="Garras/Presas|3|Pág. 20">Garras/Presas (3 PAX/Grau)</option>
-                <option value="Disparo Energético|4|Pág. 21">Disparo Energético (4 PAX/Grau)</option>
-                <option value="Força de Aceleração|6|Pág. 21">Força de Aceleração (6 PAX/Grau)</option>
-                <option value="Manipulação Elemental|3|Pág. 22">Manipulação Elemental (3 PAX/Grau)</option>
-                <option value="Sentidos Especiais|3|Pág. 22">Sentidos Especiais (3 PAX/Grau)</option>
-                <option value="Super-Força|3|Pág. 23">Super-Força (3 PAX/Grau)</option>
-                <option value="Resistência Aprimorada|3|Pág. 23">Resistência Aprimorada (3 PAX/Grau)</option>
-                <option value="Velocidade Sobre-Humana|3|Pág. 23">Velocidade Sobre-Humana (3 PAX/Grau)</option>
-                <option value="Voo|3|Pág. 24">Voo (3 PAX/Grau)</option>
+            <optgroup label="Arquétipos: Avatar Escolhido (Pág. 61)">
+                <option value="Assistência Superior (Avatar)|0|Pág. 61|Action">Assistência Superior</option>
+                <option value="Visão do Destino (Avatar)|0|Pág. 61|Action">Visão do Destino</option>
+                <option value="Marca do Escolhido (Avatar)|0|Pág. 61|Action">Marca do Escolhido</option>
+                <option value="Dádiva Poderosa (Avatar)|0|Pág. 61|Action">Dádiva Poderosa</option>
             </optgroup>
-            <optgroup label="Treinamento Marcial">
-                <option value="Mestre Marcial|6|Pág. 25">Mestre Marcial (6 PAX/Grau)</option>
-                <option value="Espadachim|6|Pág. 26">Espadachim (6 PAX/Grau)</option>
-                <option value="Atirador|6|Pág. 26">Atirador (6 PAX/Grau)</option>
+            <optgroup label="Arquétipos: Campeão do Amanhã (Pág. 62)">
+                <option value="Presença Inspiradora (Campeão)|0|Pág. 62|Action">Presença Inspiradora</option>
+                <option value="Ninguém Fica Para Trás! (Campeão)|0|Pág. 62|Action">Ninguém Fica Para Trás!</option>
+                <option value="Heroísmo Clássico (Campeão)|0|Pág. 62|Action">Heroísmo Clássico</option>
+                <option value="Verdade e Justiça (Campeão)|0|Pág. 62|Action">Verdade e Justiça</option>
             </optgroup>
-            <optgroup label="Tecnologia">
-                <option value="Exoesqueleto|8|Pág. 27">Exoesqueleto (8 PAX/Grau)</option>
-                <option value="Esferas Tecnológicas|4|Pág. 28">Esferas Tecnológicas (4 PAX/Grau)</option>
+            <optgroup label="Arquétipos: Cavaleiro das Trevas (Pág. 62)">
+                <option value="Eu sou a Noite (Cavaleiro)|0|Pág. 62|Action">Eu sou a Noite</option>
+                <option value="Artista Marcial (Cavaleiro)|0|Pág. 62|Action">Artista Marcial</option>
+                <option value="Cinto de Utilidades (Cavaleiro)|0|Pág. 62|Action">Cinto de Utilidades</option>
+                <option value="Preparo (Cavaleiro)|0|Pág. 62|Action">Preparo</option>
             </optgroup>
-            <optgroup label="Conhecimentos (4 PAX)">
-                <option value="Acadêmico|4|Pág. 29|fix">Acadêmico</option>
-                <option value="Acrobacia|4|Pág. 30|fix">Acrobacia</option>
-                <option value="Medicina|4|Pág. 30|fix">Medicina</option>
-                <option value="Subterfúgio|4|Pág. 30|fix">Subterfúgio</option>
-                <option value="Tech|4|Pág. 30|fix">Tech</option>
+            <optgroup label="Arquétipos: O Detetive (Pág. 62-63)">
+                <option value="Elementar! (Detetive)|0|Pág. 62|Action">Elementar!</option>
+                <option value="Inquisidor (Detetive)|0|Pág. 63|Action">Inquisidor</option>
+                <option value="Só Mais Uma Coisa... (Detetive)|0|Pág. 63|Action">Só Mais Uma Coisa...</option>
+                <option value="Caderno de Anotações (Detetive)|0|Pág. 63|Action">Caderno de Anotações</option>
             </optgroup>
-            <optgroup label="Traços (4 PAX)">
-                <option value="Beleza Rara|4|Pág. 31|fix">Beleza Rara</option>
-                <option value="Poliglota|4|Pág. 31|fix">Poliglota</option>
-                <option value="Contato Confiável|4|Pág. 31|fix">Contato Confiável</option>
-                <option value="Casca Grossa|4|Pág. 31|fix">Casca Grossa</option>
-                <option value="Frase de Efeito|4|Pág. 31|fix">Frase de Efeito</option>
-                <option value="Gadgets de Bolso|4|Pág. 31|fix">Gadgets de Bolso</option>
-                <option value="Voz da Multidão|4|Pág. 32|fix">Voz da Multidão</option>
-                <option value="Influencer|4|Pág. 32|fix">Influencer</option>
-                <option value="Identidade Secreta|4|Pág. 32|fix">Identidade Secreta</option>
-                <option value="Dupla Dinâmica|4|Pág. 32|fix">Dupla Dinâmica</option>
-                <option value="Filiação|4|Pág. 32|fix">Filiação</option>
+            <optgroup label="Arquétipos: Emissário da Paz (Pág. 63-64)">
+                <option value="Frente Unificada (Emissário)|0|Pág. 63|Action">Frente Unificada</option>
+                <option value="Voz do Embaixador (Emissário)|0|Pág. 64|Action">Voz do Embaixador</option>
+                <option value="Fluidez Marcial (Emissário)|0|Pág. 64|Action">Fluidez Marcial</option>
+                <option value="Requisição Soberana (Emissário)|0|Pág. 64|Action">Requisição Soberana</option>
             </optgroup>
-            <option value="Customizado|0|Custom">-- OUTRO / CUSTOMIZADO --</option>
+            <optgroup label="Arquétipos: Enfurecido (Pág. 64)">
+                <option value="Tudo no Ringue (Enfurecido)|0|Pág. 64|Action">Tudo no Ringue</option>
+                <option value="Quebra-Correntes (Enfurecido)|0|Pág. 64|Action">Quebra-Correntes</option>
+                <option value="Vermelho de Raiva (Enfurecido)|0|Pág. 64|Action">Vermelho de Raiva</option>
+                <option value="Mundo de Papelão (Enfurecido)|0|Pág. 64|Action">Mundo de Papelão</option>
+            </optgroup>
+            <optgroup label="Arquétipos: O Gênio (Pág. 65)">
+                <option value="Xeque-Mate (Gênio)|0|Pág. 65|Action">Xeque-Mate</option>
+                <option value="É Trivial! (Gênio)|0|Pág. 65|Action">É Trivial!</option>
+                <option value="Conhecimento Tecnológico (Gênio)|0|Pág. 65|Action">Conhecimento Tecnológico</option>
+                <option value="Bláblalogia (Gênio)|0|Pág. 65|Action">Bláblalogia</option>
+            </optgroup>
+            <optgroup label="Arquétipos: Herdeiro do Manto (Pág. 65)">
+                <option value="Estilo Novo! (Herdeiro)|0|Pág. 65|Action">Estilo Novo!</option>
+                <option value="Honrando o Manto (Herdeiro)|0|Pág. 65|Action">Honrando o Manto</option>
+                <option value="Passos Ancestrais (Herdeiro)|0|Pág. 65|Action">Passos Ancestrais</option>
+                <option value="Peso do Símbolo (Herdeiro)|0|Pág. 65|Action">Peso do Símbolo</option>
+            </optgroup>
+            <optgroup label="Arquétipos: O Nobre (Pág. 66)">
+                <option value="Sangue Azul (Nobre)|0|Pág. 66|Action">Sangue Azul</option>
+                <option value="Você Sabe Com Quem Está Falando? (Nobre)|0|Pág. 66|Action">Você Sabe Com Quem Está Falando?</option>
+                <option value="Herança Real (Nobre)|0|Pág. 66|Action">Herança Real</option>
+                <option value="Aura Soberana (Nobre)|0|Pág. 66|Action">Aura Soberana</option>
+            </optgroup>
+            <optgroup label="Arquétipos: O Novato (Pág. 67)">
+                <option value="Sorte de Principiante (Novato)|0|Pág. 67|Action">Sorte de Principiante</option>
+                <option value="É Meu Primeiro Dia! (Novato)|0|Pág. 67|Action">É Meu Primeiro Dia!</option>
+                <option value="Elemento Surpresa! (Novato)|0|Pág. 67|Action">Elemento Surpresa!</option>
+                <option value="Só Eu Achei Isso Estranho? (Novato)|0|Pág. 67|Action">Só Eu Achei Isso Estranho?</option>
+            </optgroup>
+            <optgroup label="Arquétipos: O Performista (Pág. 67)">
+                <option value="Entrada Triunfal (Performista)|0|Pág. 67|Action">Entrada Triunfal</option>
+                <option value="Distração Engraçadinha (Performista)|0|Pág. 67|Action">Distração Engraçadinha</option>
+                <option value="Conquistando o Público (Performista)|0|Pág. 67|Action">Conquistando o Público</option>
+                <option value="Gran Finale (Performista)|0|Pág. 67|Action">Gran Finale</option>
+            </optgroup>
+            <optgroup label="Arquétipos: O Revolucionário (Pág. 68)">
+                <option value="Contra a Máquina (Revolucionário)|0|Pág. 68|Action">Contra a Máquina</option>
+                <option value="Discurso Bombástico (Revolucionário)|0|Pág. 68|Action">Discurso Bombástico</option>
+                <option value="Pela Causa (Revolucionário)|0|Pág. 68|Action">Pela Causa</option>
+                <option value="Conversão Convincente (Revolucionário)|0|Pág. 68|Action">Conversão Convincente</option>
+            </optgroup>
+            <optgroup label="Arquétipos: Soldado da Causa (Pág. 68-69)">
+                <option value="Auxílio da Tropa (Soldado)|0|Pág. 68|Action">Auxílio da Tropa</option>
+                <option value="O Juramento (Soldado)|0|Pág. 68|Action">O Juramento</option>
+                <option value="Formação! (Soldado)|0|Pág. 68|Action">Formação!</option>
+                <option value="Vida na Linha de Frente (Soldado)|0|Pág. 69|Action">Vida na Linha de Frente</option>
+            </optgroup>
+            <optgroup label="Arquétipos: O Viajante (Pág. 69)">
+                <option value="Olhar do Forasteiro (Viajante)|0|Pág. 69|Action">Olhar do Forasteiro</option>
+                <option value="Lá Na Minha Terra... (Viajante)|0|Pág. 69|Action">Lá Na Minha Terra...</option>
+                <option value="Força dos Ancestrais (Viajante)|0|Pág. 69|Action">Força dos Ancestrais</option>
+                <option value="Técnica Ancestral (Viajante)|0|Pág. 69|Action">Técnica Ancestral</option>
+            </optgroup>
+
+            <optgroup label="Treinamento Marcial (Pág. 73-78)">
+                <option value="Artes Marciais|6|Pág. 74">Artes Marciais (6 PAX/Grau)</option>
+                <option value="Armas Brancas|6|Pág. 75">Armas Brancas (6 PAX/Grau)</option>
+                <option value="Atirador|6|Pág. 77">Atirador (6 PAX/Grau)</option>
+                <option value="Treinamento Adicional|3|Pág. 78|fix">Treinamento Adicional (3 PAX)</option>
+            </optgroup>
+
+            <optgroup label="Super Poderes (Pág. 80-110)">
+                <option value="Absorção de Energia|5|Pág. 80">Absorção de Energia (5 PAX/Grau)</option>
+                <option value="Absorção de Poderes|7|Pág. 80">Absorção de Poderes (7 PAX/Grau)</option>
+                <option value="Aerocinese|5|Pág. 82">Aerocinese (5 PAX/Grau)</option>
+                <option value="Ataque Supersônico|3|Pág. 83">Ataque Supersônico (3 PAX/Grau)</option>
+                <option value="Autossustento|2|Pág. 84">Autossustento (2 PAX/Grau)</option>
+                <option value="Aquamancia|4|Pág. 85">Aquamancia (4 PAX/Grau)</option>
+                <option value="Campo de Força|3|Pág. 86">Campo de Força (3 PAX/Grau)</option>
+                <option value="Consciência Cósmica|5|Pág. 88">Consciência Cósmica (5 PAX/Grau)</option>
+                <option value="Controle do Equilíbrio|4|Pág. 89">Controle do Equilíbrio (4 PAX/Grau)</option>
+                <option value="Controle de Feromônios|4|Pág. 90">Controle de Feromônios (4 PAX/Grau)</option>
+                <option value="Criação Tecnológica|5|Pág. 92">Criação Tecnológica (5 PAX/Grau)</option>
+                <option value="Criocinese|5|Pág. 94">Criocinese (5 PAX/Grau)</option>
+                <option value="Disparo Energético|4|Pág. 95">Disparo Energético (4 PAX/Grau)</option>
+                <option value="Duplicação|5|Pág. 96">Duplicação (5 PAX/Grau)</option>
+                <option value="Empatia Animal|3|Pág. 97">Empatia Animal (3 PAX/Grau)</option>
+                <option value="Elasticidade|5|Pág. 98">Elasticidade (5 PAX/Grau)</option>
+                <option value="Empatia Sombria|3|Pág. 100">Empatia Sombria (3 PAX/Grau)</option>
+                <option value="Eletrocinese|5|Pág. 101">Eletrocinese (5 PAX/Grau)</option>
+                <option value="Explosão|5|Pág. 102">Explosão (5 PAX/Grau)</option>
+                <option value="Força de Aceleração|12|Pág. 103">Força de Aceleração (12 PAX/Grau)</option>
+                <option value="Forma Gigante|5|Pág. 105">Forma Gigante (5 PAX/Grau)</option>
+                <option value="Forma Minúscula|4|Pág. 106">Forma Minúscula (4 PAX/Grau)</option>
+                <option value="Presas/Garras|4|Pág. 107">Presas/Garras (4 PAX/Grau)</option>
+                <option value="Geocinese|5|Pág. 108">Geocinese (5 PAX/Grau)</option>
+                <option value="Hidrocinese|5|Pág. 110">Hidrocinese (5 PAX/Grau)</option>
+            </optgroup>
+
+            <optgroup label="Conhecimentos (4 PAX - Pág. 183-187)">
+                <option value="Acadêmico|4|Pág. 183|fix">Acadêmico</option>
+                <option value="Acrobacia|4|Pág. 183|fix">Acrobacia</option>
+                <option value="Artes|4|Pág. 184|fix">Artes</option>
+                <option value="Ciências Biológicas|4|Pág. 184|fix">Ciências Biológicas</option>
+                <option value="Mundo Corporativo|4|Pág. 184|fix">Mundo Corporativo</option>
+                <option value="Diplomacia|4|Pág. 185|fix">Diplomacia</option>
+                <option value="Engenharia|4|Pág. 185|fix">Engenharia</option>
+                <option value="Espionagem|4|Pág. 185|fix">Espionagem</option>
+                <option value="Estratégia|4|Pág. 185|fix">Estratégia</option>
+                <option value="Investigação|4|Pág. 186|fix">Investigação</option>
+                <option value="Liderança|4|Pág. 186|fix">Liderança</option>
+                <option value="Medicina|4|Pág. 186|fix">Medicina</option>
+                <option value="Mundo do Crime|4|Pág. 186|fix">Mundo do Crime</option>
+                <option value="Ocultismo|4|Pág. 186|fix">Ocultismo</option>
+                <option value="Pilotagem|4|Pág. 187|fix">Pilotagem</option>
+                <option value="Psicologia|4|Pág. 187|fix">Psicologia</option>
+                <option value="Subterfúgio|4|Pág. 187|fix">Subterfúgio</option>
+                <option value="Sobrevivência|4|Pág. 187|fix">Sobrevivência</option>
+                <option value="Tecnologia|4|Pág. 187|fix">Tecnologia</option>
+            </optgroup>
+
+            <option value="Customizado|0|Custom">-- OUTRO / CUSTOMIZADO (Poderes Pág. 111+ / Traços) --</option>
         </select>
         <button class="btn-add" onclick="addFromSelect()">+ ADICIONAR</button>
     </div>
@@ -181,34 +289,39 @@
     <div class="add-bar">
         <select id="equipSelect" style="flex: 3;">
             <option value="">-- SELECIONE EQUIPAMENTO --</option>
-            <optgroup label="Armas Marciais (1 PAX)">
-                <option value="Espada|1|Pág. 33|fix">Espada (+1 Atq/Dano)</option>
-                <option value="Bastão|1|Pág. 33|fix">Bastão (+1 Atq/Dano)</option>
-                <option value="Faca|1|Pág. 33|fix">Faca (+1 Atq/Dano)</option>
-                <option value="Tridente|1|Pág. 33|fix">Tridente (+1 Atq/Dano)</option>
-                <option value="Clava|1|Pág. 33|fix">Clava (+1 Atq/Dano)</option>
+            <optgroup label="Armas Marciais (1 PAX - Pág. 69)">
+                <option value="Arma Marcial (Cortante)|1|Pág. 69|fix">Cortante: Espada / Machado / Faca (+1 Dano)</option>
+                <option value="Arma Marcial (Contundente)|1|Pág. 69|fix">Contundente: Martelo / Maça / Bastão (+1 Dano)</option>
+                <option value="Arma Marcial (Perfurante)|1|Pág. 69|fix">Perfurante: Lança / Tridente / Rapieira (+1 Dano)</option>
             </optgroup>
-            <optgroup label="Armas à Distância (1 PAX)">
-                <option value="Arco e Flecha|1|Pág. 34|fix">Arco e Flecha</option>
-                <option value="Pistola|1|Pág. 34|fix">Pistola</option>
-                <option value="Rifle de Precisão|1|Pág. 34|fix">Rifle de Precisão</option>
-                <option value="Metralhadora|1|Pág. 34|fix">Metralhadora</option>
+            <optgroup label="Armas à Distância (Pág. 69-70)">
+                <option value="Arma à Distância (Próximo)|1|Pág. 69|fix">Arma à Distância - Alcance Próximo (+1 Atq) - 1 PAX</option>
+                <option value="Ampliação de Alcance (Afastado)|5|Pág. 70|fix">Upgrade: Alcance Afastado - 5 PAX</option>
             </optgroup>
-            <optgroup label="Armaduras">
-                <option value="Armadura de Promethium|3|Pág. 34|fix">Promethium (+2 Def/RD) - 3 PAX</option>
-                <option value="Armadura de Amazonium|4|Pág. 34|fix">Amazonium (+1 Def/Agi/RD) - 4 PAX</option>
-                <option value="Armadura de Metal Enésimo|6|Pág. 34|fix">Metal Enésimo (+1 Def/RD, Voo) - 6 PAX</option>
-                <option value="Traje de Kevlar|2|Pág. 34|fix">Kevlar (+1 Def/RD) - 2 PAX</option>
-                <option value="Armadura de Apokolips|5|Pág. 34|fix">Apokolips (+3 Def/RD, -2 Agi) - 5 PAX</option>
+            <optgroup label="Material Especial (Pág. 70)">
+                <option value="Material: Kryptonita|10|Pág. 70|fix">Kryptonita (10 PAX)</option>
+                <option value="Material: Metal Enésimo|5|Pág. 70|fix">Metal Enésimo - Armas Marciais (Voo Grau 1) - 5 PAX</option>
+                <option value="Material: Promécio|7|Pág. 70|fix">Promécio (Ignora RD = Tier) - 7 PAX</option>
             </optgroup>
-            <optgroup label="Apetrechos (1 PAX)">
-                <option value="Bomba de Fumaça|1|Pág. 35|fix">Bomba de Fumaça</option>
-                <option value="Arma de Gancho|1|Pág. 35|fix">Arma de Gancho</option>
-                <option value="Spray Curativo|1|Pág. 35|fix">Spray Curativo</option>
-                <option value="Rastreador|1|Pág. 35|fix">Rastreador</option>
-                <option value="Respirador|1|Pág. 35|fix">Respirador</option>
-                <option value="Máscara Alteradora|1|Pág. 35|fix">Máscara Alteradora</option>
-                <option value="P.E.M.|1|Pág. 35|fix">P.E.M.</option>
+            <optgroup label="Armaduras (Pág. 70)">
+                <option value="Armadura Amazona|4|Pág. 70|fix">Amazona (+1 Def/Agi/RD) - 4 PAX</option>
+                <option value="Armadura de Batalha de Apokolips|5|Pág. 70|fix">Apokolips (+3 Def/RD, -3 Agi) - 5 PAX</option>
+                <option value="Traje Reforçado com Kevlar|2|Pág. 70|fix">Kevlar (+1 Def/RD, +2 RD projéteis) - 2 PAX</option>
+                <option value="Armadura de Promécio|4|Pág. 70|fix">Promécio (+2 Def/RD) - 4 PAX</option>
+                <option value="Armadura de Metal Enésimo|6|Pág. 70|fix">Metal Enésimo (+1 Def/RD, Voo & Reg. Grau 1) - 6 PAX</option>
+            </optgroup>
+            <optgroup label="Apetrechos (1 PAX, 3 Usos - Pág. 70-71)">
+                <option value="Arpéu|1|Pág. 70|fix">Arpéu</option>
+                <option value="Bomba Adesiva|1|Pág. 70|fix">Bomba Adesiva</option>
+                <option value="Bombas de Fumaça|1|Pág. 70|fix">Bombas de Fumaça</option>
+                <option value="Gás do Sono|1|Pág. 71|fix">Gás do Sono</option>
+                <option value="Holograma Pessoal|1|Pág. 71|fix">Holograma Pessoal</option>
+                <option value="Kit Médico|1|Pág. 71|fix">Kit Médico</option>
+                <option value="Máscara Alteradora|1|Pág. 71|fix">Máscara Alteradora</option>
+                <option value="P.E.M.|1|Pág. 71|fix">P.E.M. (Pulso Eletromagnético)</option>
+                <option value="Rastreador|1|Pág. 71|fix">Rastreador</option>
+                <option value="Respirador|1|Pág. 71|fix">Respirador</option>
+                <option value="Sequenciador Criptográfico|1|Pág. 71|fix">Sequenciador Criptográfico</option>
             </optgroup>
         </select>
         <button class="btn-add" onclick="addEquipFromSelect()">+ ADICIONAR</button>
@@ -219,20 +332,18 @@
     <div class="grid-2">
         <div class="combat-panel">
             <div class="grid-2">
-                <div class="input-group"><label>DETERMINAÇÃO (Base+Esp)</label><input type="number" id="det" readonly style="color:var(--dc-red); font-weight:bold;"></div>
-                <div class="input-group"><label>DEFESA (Base+Res)</label><input type="number" id="def" readonly></div>
-                <div class="input-group"><label>REDUÇÃO DANO (RD)</label><input type="number" id="rd"></div>
+                <div class="input-group"><label>DETERMINAÇÃO (Base+Esp+Res)</label><input type="number" id="det" readonly style="color:var(--dc-red); font-weight:bold;"></div>
+                <div class="input-group"><label>DEFESA (Base Tier)</label><input type="number" id="def" readonly></div>
+                <div class="input-group"><label>REDUÇÃO DANO (RD)</label><input type="number" id="rd" value="0"></div>
                 <div class="input-group"><label>INICIATIVA (Agi)</label><input type="number" id="init" readonly></div>
             </div>
         </div>
         <div>
-            <label>CONDIÇÕES</label>
+            <label>CONDIÇÕES (Pág. 38)</label>
             <div style="display:grid; gap:5px;">
                 <button class="condition-btn" onclick="toggleCond(this)">CANSADO</button>
-                <button class="condition-btn" onclick="toggleCond(this)">ARRANHADO (-1)</button>
-                <button class="condition-btn" onclick="toggleCond(this)">FERIDO (-2)</button>
-                <button class="condition-btn" onclick="toggleCond(this)">GRAVE (-4)</button>
-                <button class="condition-btn" onclick="toggleCond(this)">💀 DERROTADO</button>
+                <button class="condition-btn" onclick="toggleCond(this)">FERIDO</button>
+                <button class="condition-btn" onclick="toggleCond(this)">💀 K.O.</button>
             </div>
         </div>
     </div>
@@ -241,31 +352,17 @@
     <div class="editable-box" contenteditable="true" id="inventory" style="min-height: 150px;" placeholder="Liste aqui itens extras, dinheiro e detalhes de carga..."></div>
 
     <h2>ANOTAÇÕES GERAIS</h2>
-    <div class="editable-box" contenteditable="true" id="notes" style="min-height: 150px;" placeholder="Histórico, aliados, missões atuais..."></div>
+    <div class="editable-box" contenteditable="true" id="notes" style="min-height: 150px;" placeholder="Histórico, Limitação, Identidade (Secreta/Pública), aliados, missões atuais..."></div>
 
-    <h2>USO DE PONTOS DE ROTEIRO (PÁGS 6-9)</h2>
+    <h2>USO DE PONTOS DE ROTEIRO (PÁGS. 40-41)</h2>
     <div class="editable-box" style="font-size: 0.9rem; color: #aaa; min-height: 80px;">
-        <b style="color:var(--dc-gold)">• GARANTIR SUCESSO:</b> Gaste 1 para ter sucesso automático ou +7 na rolagem.<br>
-        <b style="color:var(--dc-gold)">• SOBREVIVER (Armadura de Roteiro):</b> Gaste 1 para anular um ataque mortal.<br>
-        <b style="color:var(--dc-gold)">• REESCREVER (Retcon):</b> Gaste 1 para revelar um item preparado, aliado ou fraqueza.<br>
-        <b style="color:var(--dc-gold)">• PÁGINA DUPLA:</b> Gaste 1-3 para aumentar o Grau de um poder (Gera Condições depois).<br>
-        <b style="color:var(--dc-gold)">• INTRODUZIR FATO:</b> Gaste 1 para criar um detalhe conveniente no cenário.<br>
-        <i>* O uso gera Pontos de Edição para o GM e risca o Dado de Crise (1d6 vs Pontos Gastos).</i>
+        <b style="color:var(--dc-gold)">• QUERIDINHO DO ROTEIRO:</b> Gaste 1 para transformar uma falha em sucesso ou receber +10 na próxima rolagem.<br>
+        <b style="color:var(--dc-gold)">• ARMADURA DE ROTEIRO:</b> Gaste 1 para anular um ataque ou efeito que o derrotaria.<br>
+        <b style="color:var(--dc-gold)">• REESCREVER O ROTEIRO (RETCON):</b> Gaste 1 para revelar um item preparado, aliado ou fraqueza temporária do Vilão.<br>
+        <b style="color:var(--dc-gold)">• AUMENTO DE PODER:</b> Gaste 1+ para aumentar o Grau de um Poder pelo restante da Cena (marca 1 Condição ao final).<br>
+        <b style="color:var(--dc-gold)">• INTRODUZIR UM FATO:</b> Gaste 1 para criar um detalhe conveniente no cenário.<br>
+        <i>* Gera Pontos de Edição para o Editor e aciona o Dado de Crise (1d6 menor ou igual aos Pontos gastos na Edição).</i>
     </div>
-
-    <h2>GUIA DE COMBATE (REFERÊNCIA)</h2>
-    <div class="editable-box" style="font-size: 0.9rem; color: #aaa; min-height: 80px;">
-        <b style="color:var(--dc-gold)">• ATAQUE (1 Ação):</b> Teste de Precisão vs Defesa. Dano na Determinação.<br>
-        <b style="color:var(--dc-gold)">• BLOQUEIO (1 Ação):</b> +1 Defesa por Tier até próximo turno.<br>
-        <b style="color:var(--dc-gold)">• ESQUIVA (1 Ação):</b> Teste de Agilidade vs Ataque para anular dano.<br>
-        <b style="color:var(--dc-gold)">• AJUDAR/MOVER (1 Ação):</b> Auxilia aliado ou o move 1 Distância.<br>
-        <b style="color:var(--dc-gold)">• DEFENDER (1 Ação):</b> +3 Defesa para aliado, -3 para você.<br>
-        <b style="color:var(--dc-gold)">• COBERTURA (1 Ação):</b> Atrapalha inimigo. Próximo ataque dele contra aliado tem -5.<br>
-        <b style="color:var(--dc-gold)">• DESARMAR (3 Ações):</b> Teste Oposto para tirar arma.<br>
-        <b style="color:var(--dc-gold)">• LIBERTAR (1 Ação):</b> Teste para sair de amarras/agarrão.<br>
-        <b style="color:var(--dc-gold)">• SUPERAR LIMITES (2 Ações):</b> Marca Condição para recuperar Determinação Base.
-    </div>
-
 </div>
 
 <div class="action-bar">
@@ -277,11 +374,11 @@
 
 <script>
     const TIERS = {
-        'D': { pax: 40, det: 12, def: 8, attrLimit: 6, powerLimit: 2 },
-        'C': { pax: 60, det: 15, def: 10, attrLimit: 9, powerLimit: 2 },
-        'B': { pax: 80, det: 18, def: 12, attrLimit: 12, powerLimit: 3 },
-        'A': { pax: 100, det: 21, def: 14, attrLimit: 15, powerLimit: 4 },
-        'S': { pax: 120, det: 25, def: 16, attrLimit: 18, powerLimit: 5 }
+        'D': { num: 1, pax: 40,  det: 12, def: 15, attrLimit: 6,  powerLimit: 2 },
+        'C': { num: 2, pax: 60,  det: 15, def: 18, attrLimit: 9,  powerLimit: 3 },
+        'B': { num: 3, pax: 100, det: 20, def: 21, attrLimit: 12, powerLimit: 4 },
+        'A': { num: 4, pax: 150, det: 30, def: 25, attrLimit: 18, powerLimit: 5 },
+        'S': { num: 5, pax: 250, det: 50, def: 30, attrLimit: 21, powerLimit: 5 }
     };
     let currentTier = 'D';
 
@@ -292,7 +389,7 @@
         document.getElementById('rankDisplay').innerText = tier;
         document.getElementById('paxMaxDisplay').innerText = TIERS[tier].pax;
         document.getElementById('tierValue').value = tier;
-        calcPax();
+        applyOriginLogic();
     }
 
     function toggleCond(btn) { btn.classList.toggle('active'); }
@@ -312,8 +409,13 @@
     function applyOriginLogic() {
         const origin = document.getElementById('origin').value;
         const potBonusInput = document.getElementById('pot_bonus');
-        if (origin === 'Kryptoniano') potBonusInput.value = 3;
-        else if (potBonusInput.value == 3) potBonusInput.value = 0;
+        const rdInput = document.getElementById('rd');
+        const tierNum = TIERS[currentTier].num;
+
+        if (origin === 'Kryptoniano') {
+            potBonusInput.value = tierNum;
+            rdInput.value = tierNum;
+        }
         calcPax();
     }
 
@@ -350,7 +452,7 @@
             costInput = `<input type="text" class="p-cost" value="0" readonly style="width:30px; border:none; background:transparent; color:#aaa;">`;
         } else {
             const initialVal = savedCost || cost;
-            const initialGrade = initialVal/cost;
+            const initialGrade = cost > 0 ? (initialVal / cost) : 1;
             costInput = `Grau: <input type="number" class="p-grade" value="${initialGrade || 1}" min="1" max="5" style="width:50px;" onchange="updatePowerCost(this, ${cost})"> = <span class="p-total">${initialVal}</span> PAX`;
         }
         
@@ -370,7 +472,7 @@
             </div>
             <div class="editable-box p-desc" contenteditable="true" placeholder="Descrição...">${savedDesc}</div>
             <div class="limit-text">⚠️ ERRO: LIMITE DE GRAU (${TIERS[currentTier].powerLimit}) EXCEDIDO!</div>
-            <div class="limit-text-warn">⚠️ AVISO: Apenas 1 poder permitido neste Grau.</div>
+            <div class="limit-text-warn">⚠️ AVISO: Verifique se este poder pertence ao seu Kit de Origem para usar o Grau máximo.</div>
         `;
         container.appendChild(div);
         calcPax();
@@ -397,30 +499,25 @@
             if(base % 3 !== 0) { base = Math.floor(base/3)*3; baseInput.value = base; }
             const total = base + (parseInt(bonusInput.value) || 0);
             box.querySelector('.stat-total').innerText = total > 0 ? '+' + total : total;
-            if (total > tierData.attrLimit) box.classList.add('limit-error'); else box.classList.remove('limit-error');
-            if(base > 0) totalSpent += (base / 3) * 5;
-        });
-
-        // 2. PODERES & VALIDAÇÃO
-        let maxGradeCount = 0;
-        document.querySelectorAll('.power-card').forEach(card => {
-            const gradeInput = card.querySelector('.p-grade');
-            if(gradeInput) {
-                const grade = parseInt(gradeInput.value) || 1;
-                if (grade === tierData.powerLimit) maxGradeCount++;
+            if (base > tierData.attrLimit && currentTier !== 'S') box.classList.add('limit-error'); else box.classList.remove('limit-error');
+            if(base > 0) {
+                if (currentTier === 'S' && base > tierData.attrLimit) {
+                    totalSpent += (tierData.attrLimit / 3) * 5 + ((base - tierData.attrLimit) / 3) * 10;
+                } else {
+                    totalSpent += (base / 3) * 5;
+                }
             }
         });
 
+        // 2. PODERES & VALIDAÇÃO
         document.querySelectorAll('.power-card').forEach(card => {
             const gradeInput = card.querySelector('.p-grade');
             card.classList.remove('limit-error'); card.classList.remove('limit-warning');
             if(gradeInput) {
                 const grade = parseInt(gradeInput.value) || 1;
                 if(grade > tierData.powerLimit) card.classList.add('limit-error');
-                else if(grade === tierData.powerLimit && maxGradeCount > 1) card.classList.add('limit-warning');
             }
 
-            // Custo
             let cost = 0;
             let baseCost = parseInt(card.dataset.base) || 0;
             if (card.querySelector('.p-total')) cost = parseInt(card.querySelector('.p-total').innerText) || 0;
@@ -439,19 +536,19 @@
         if(totalSpent > tierData.pax) { status.innerText = "⚠️ EXCEDIDO!"; status.className = "pax-status over"; }
         else { status.innerText = "OK"; status.className = "pax-status ok"; }
 
-        // Derivados
+        // Derivados (Livro Básico: Determinação = Base + Esp + Res)
         const esp = parseInt(document.getElementById('esp_base').value||0) + parseInt(document.getElementById('esp_bonus').value||0);
         const res = parseInt(document.getElementById('res_base').value||0) + parseInt(document.getElementById('res_bonus').value||0);
         const agi = parseInt(document.getElementById('agi_base').value||0) + parseInt(document.getElementById('agi_bonus').value||0);
         
-        document.getElementById('det').value = tierData.det + esp;
-        document.getElementById('def').value = tierData.def + res;
+        document.getElementById('det').value = tierData.det + esp + res;
+        document.getElementById('def').value = tierData.def;
         document.getElementById('init').value = agi;
     }
 
     function saveSheet() {
         const data = { inputs: {}, content: {}, powers: [], equips: [], conditions: [], tier: '' };
-        document.querySelectorAll('input:not(.p-grade):not(.p-cost):not(.attr-base):not(.attr-bonus):not(.free-check):not(#fileInput)').forEach(el => { if(el.id) data.inputs[el.id] = el.value; });
+        document.querySelectorAll('input:not(.p-grade):not(.p-cost):not(.attr-base):not(.attr-bonus):not(.free-check):not(#fileInput), select').forEach(el => { if(el.id && el.id !== 'powerSelect' && el.id !== 'equipSelect') data.inputs[el.id] = el.value; });
         const attrs = {};
         document.querySelectorAll('.attr-base').forEach(el => attrs[el.id] = el.value);
         document.querySelectorAll('.attr-bonus').forEach(el => attrs[el.id] = el.value);
@@ -506,7 +603,7 @@
                 if(data.crisis) document.getElementById('crisisBtn').classList.add('active');
                 
                 document.querySelectorAll('.condition-btn').forEach(el => el.classList.remove('active'));
-                if(data.conditions) data.conditions.forEach(i => document.querySelectorAll('.condition-btn')[i].classList.add('active'));
+                if(data.conditions) data.conditions.forEach(i => { if(document.querySelectorAll('.condition-btn')[i]) document.querySelectorAll('.condition-btn')[i].classList.add('active'); });
                 
                 document.getElementById('powers-container').innerHTML = '';
                 if(data.powers) data.powers.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'powers-container', p.desc, p.cost, false, p.free));
