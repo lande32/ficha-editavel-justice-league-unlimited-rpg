@@ -7,6 +7,76 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="favicon.ico" type="image/x-icon">
     <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <style>
+        .ref-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--dc-gold, #f5c518);
+            padding: 12px 15px;
+            margin: 10px 0 20px 0;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+        .ref-box b { color: var(--dc-gold, #f5c518); }
+        .ref-box .ref-sep { border-top: 1px solid rgba(255,255,255,0.08); margin: 8px 0; }
+        .mod-checks {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 6px;
+            font-size: 0.72rem;
+            color: #aaa;
+        }
+        .mod-checks label {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin: 0;
+            cursor: pointer;
+            text-transform: none;
+            font-weight: normal;
+        }
+        .auto-badge {
+            display: inline-block;
+            background: rgba(245, 197, 24, 0.15);
+            color: var(--dc-gold, #f5c518);
+            border: 1px solid rgba(245, 197, 24, 0.4);
+            border-radius: 3px;
+            padding: 1px 6px;
+            font-size: 0.68rem;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+        .det-tracker {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .det-tracker input {
+            text-align: center;
+            font-weight: bold;
+        }
+        .mini-btn {
+            background: rgba(255,255,255,0.08);
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            padding: 4px 10px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        .mini-btn:hover { background: rgba(245, 197, 24, 0.25); border-color: var(--dc-gold, #f5c518); }
+        .limit-card {
+            border-left: 3px solid var(--dc-red, #e53935) !important;
+        }
+        .init-hint {
+            font-size: 0.68rem;
+            color: var(--dc-gold, #f5c518);
+            margin-top: 2px;
+            display: block;
+        }
+    </style>
 </head>
 <body>
 
@@ -61,7 +131,13 @@
     <div class="grid-3">
         <div class="input-group"><label>IDENTIDADE CIVIL</label><input type="text" id="civilID"></div>
         <div class="input-group"><label>NOME DE HERÓI</label><input type="text" id="heroName" style="color: var(--dc-gold); font-weight: bold; font-size: 1.3rem;"></div>
-        <div class="input-group"><label>MENTOR / GRUPO</label><input type="text" id="mentor"></div>
+        <div class="input-group">
+            <label>TIPO DE IDENTIDADE (Pág. 198)</label>
+            <select id="identityType">
+                <option value="Secreta">Identidade Secreta</option>
+                <option value="Pública">Identidade Pública</option>
+            </select>
+        </div>
     </div>
     <div class="grid-3">
         <div class="input-group">
@@ -87,7 +163,7 @@
         </div>
         <div class="input-group">
             <label>ARQUÉTIPO</label>
-            <select id="archetype">
+            <select id="archetype" onchange="updateOriginArchetypeRef(); calcPax();">
                 <option value="">-- SELECIONE --</option>
                 <option value="O Anti-Herói">O Anti-Herói (Pág. 60)</option>
                 <option value="Avatar Escolhido">Avatar Escolhido (Pág. 61)</option>
@@ -106,8 +182,10 @@
                 <option value="O Viajante">O Viajante (Pág. 69)</option>
             </select>
         </div>
-        <div class="input-group"><label>JOGADOR</label><input type="text" id="player"></div>
+        <div class="input-group"><label>MENTOR / GRUPO / JOGADOR</label><input type="text" id="mentor" placeholder="Mentor, equipe ou jogador..."></div>
     </div>
+
+    <div id="originArchetypeRef" class="ref-box" style="display:none;"></div>
 
     <h2>O CÍRCULO DOURADO</h2>
     <div class="grid-3">
@@ -117,7 +195,7 @@
     </div>
 
     <h2>ATRIBUTOS (5 PAX p/ +3)</h2>
-    <p style="color:#666; font-size:0.8rem; margin-top:-10px; margin-bottom:20px;">* Base aumenta de 3 em 3. Use Bônus para valores de Origem/Poderes/Itens.</p>
+    <p style="color:#666; font-size:0.8rem; margin-top:-10px; margin-bottom:20px;">* Base aumenta de 3 em 3. Use Bônus para valores de Origem/Poderes/Itens. No Tier S, acima do limite custa 10 PAX por +3.</p>
     <div class="grid-6">
         <div class="stat-box"><label>POTÊNCIA</label><div class="stat-split"><div><span class="stat-label-small">Base</span><input type="number" id="pot_base" class="attr-base" value="0" step="3" min="0" oninput="calcPax()"></div><div><span class="stat-label-small">Bônus</span><input type="number" id="pot_bonus" class="attr-bonus" value="0" oninput="calcPax()"></div></div><span id="pot_total" class="stat-total">0</span><span class="limit-text">LIMITE!</span></div>
         <div class="stat-box"><label>PRECISÃO</label><div class="stat-split"><div><span class="stat-label-small">Base</span><input type="number" id="prec_base" class="attr-base" value="0" step="3" min="0" oninput="calcPax()"></div><div><span class="stat-label-small">Bônus</span><input type="number" id="prec_bonus" class="attr-bonus" value="0" oninput="calcPax()"></div></div><span id="prec_total" class="stat-total">0</span><span class="limit-text">LIMITE!</span></div>
@@ -312,47 +390,47 @@
             </optgroup>
 
             <optgroup label="Artefatos (Pág. 170-182)">
-                <option value="Ampulheta do Homem-Hora|10|Pág. 171">Ampulheta do Homem-Hora (10 PAX/Grau)</option>
-                <option value="Anel do Lanterna Verde|12|Pág. 171">Anel do Lanterna Verde (12 PAX/Grau)</option>
-                <option value="Anel da Lanterna Violeta|12|Pág. 174">Anel da Lanterna Violeta (12 PAX/Grau)</option>
-                <option value="Armadura Égide|12|Pág. 176">Armadura Égide (12 PAX/Grau)</option>
-                <option value="Braceletes da Submissão|5|Pág. 176">Braceletes da Submissão (5 PAX/Grau)</option>
-                <option value="Cajado Cósmico|12|Pág. 177">Cajado Cósmico (12 PAX/Grau)</option>
-                <option value="Espada Ceifadora de Almas|12|Pág. 177">Espada Ceifadora de Almas (12 PAX/Grau)</option>
-                <option value="Elmo do Destino|12|Pág. 177">Elmo do Destino (12 PAX/Grau)</option>
-                <option value="Laço da Verdade|12|Pág. 178">Laço da Verdade (12 PAX/Grau)</option>
-                <option value="Garra de Hórus|12|Pág. 179">Garra de Hórus (12 PAX/Grau)</option>
-                <option value="Lança do Destino|15|Pág. 179">Lança do Destino (15 PAX/Grau)</option>
-                <option value="Livro do Destino|12|Pág. 179">Livro do Destino (12 PAX/Grau)</option>
-                <option value="Anel do Coração Estelar|12|Pág. 180">Anel do Coração Estelar (12 PAX/Grau)</option>
-                <option value="Tridente de Poseidon|10|Pág. 180">Tridente de Poseidon (10 PAX/Grau)</option>
-                <option value="Orbe de Rá|12|Pág. 181">Orbe de Rá (12 PAX/Grau)</option>
-                <option value="Pedra Filosofal|12|Pág. 181|gradCustom">Pedra Filosofal (PAX/Grau Editável)</option>
-                <option value="Totem Tantu|12|Pág. 181">Totem Tantu (12 PAX/Grau)</option>
-                <option value="O Escaravelho|15|Pág. 182">O Escaravelho (15 PAX/Grau)</option>
-                <option value="Equipamento Único|0|Pág. 182|gradCustom">Equipamento Único (Poder + 2 PAX/Grau)</option>
+                <option value="Ampulheta do Homem-Hora|10|Pág. 171|grad|artefato">Ampulheta do Homem-Hora (10 PAX/Grau)</option>
+                <option value="Anel do Lanterna Verde|12|Pág. 171|grad|artefato">Anel do Lanterna Verde (12 PAX/Grau)</option>
+                <option value="Anel da Lanterna Violeta|12|Pág. 174|grad|artefato">Anel da Lanterna Violeta (12 PAX/Grau)</option>
+                <option value="Armadura Égide|12|Pág. 176|grad|artefato">Armadura Égide (12 PAX/Grau)</option>
+                <option value="Braceletes da Submissão|5|Pág. 176|grad|artefato">Braceletes da Submissão (5 PAX/Grau)</option>
+                <option value="Cajado Cósmico|12|Pág. 177|grad|artefato">Cajado Cósmico (12 PAX/Grau)</option>
+                <option value="Espada Ceifadora de Almas|12|Pág. 177|grad|artefato">Espada Ceifadora de Almas (12 PAX/Grau)</option>
+                <option value="Elmo do Destino|12|Pág. 177|grad|artefato">Elmo do Destino (12 PAX/Grau)</option>
+                <option value="Laço da Verdade|12|Pág. 178|grad|artefato">Laço da Verdade (12 PAX/Grau)</option>
+                <option value="Garra de Hórus|12|Pág. 179|grad|artefato">Garra de Hórus (12 PAX/Grau)</option>
+                <option value="Lança do Destino|15|Pág. 179|grad|artefato">Lança do Destino (15 PAX/Grau)</option>
+                <option value="Livro do Destino|12|Pág. 179|grad|artefato">Livro do Destino (12 PAX/Grau)</option>
+                <option value="Anel do Coração Estelar|12|Pág. 180|grad|artefato">Anel do Coração Estelar (12 PAX/Grau)</option>
+                <option value="Tridente de Poseidon|10|Pág. 180|grad|artefato">Tridente de Poseidon (10 PAX/Grau)</option>
+                <option value="Orbe de Rá|12|Pág. 181|grad|artefato">Orbe de Rá (12 PAX/Grau)</option>
+                <option value="Pedra Filosofal|12|Pág. 181|gradCustom|artefato">Pedra Filosofal (PAX/Grau Editável)</option>
+                <option value="Totem Tantu|12|Pág. 181|grad|artefato">Totem Tantu (12 PAX/Grau)</option>
+                <option value="O Escaravelho|15|Pág. 182|grad|artefato">O Escaravelho (15 PAX/Grau)</option>
+                <option value="Equipamento Único|0|Pág. 182|gradCustom|artefato">Equipamento Único (Poder + 2 PAX/Grau)</option>
             </optgroup>
 
             <optgroup label="Conhecimentos (4 PAX - Pág. 183-188)">
-                <option value="Acadêmico|4|Pág. 183|fix">Acadêmico</option>
-                <option value="Acrobacia|4|Pág. 183|fix">Acrobacia</option>
-                <option value="Artes|4|Pág. 184|fix">Artes</option>
-                <option value="Ciências Biológicas|4|Pág. 184|fix">Ciências Biológicas</option>
-                <option value="Mundo Corporativo|4|Pág. 184|fix">Mundo Corporativo</option>
-                <option value="Diplomacia|4|Pág. 185|fix">Diplomacia</option>
-                <option value="Engenharia|4|Pág. 185|fix">Engenharia</option>
-                <option value="Espionagem|4|Pág. 185|fix">Espionagem</option>
-                <option value="Estratégia|4|Pág. 185|fix">Estratégia</option>
-                <option value="Investigação|4|Pág. 186|fix">Investigação</option>
-                <option value="Liderança|4|Pág. 186|fix">Liderança</option>
-                <option value="Medicina|4|Pág. 186|fix">Medicina</option>
-                <option value="Mundo do Crime|4|Pág. 186|fix">Mundo do Crime</option>
-                <option value="Ocultismo|4|Pág. 186|fix">Ocultismo</option>
-                <option value="Pilotagem|4|Pág. 187|fix">Pilotagem</option>
-                <option value="Psicologia|4|Pág. 187|fix">Psicologia</option>
-                <option value="Subterfúgio|4|Pág. 187|fix">Subterfúgio</option>
-                <option value="Sobrevivência|4|Pág. 187|fix">Sobrevivência</option>
-                <option value="Tecnologia|4|Pág. 188|fix">Tecnologia</option>
+                <option value="Acadêmico|4|Pág. 183|fix|conhecimento">Acadêmico</option>
+                <option value="Acrobacia|4|Pág. 183|fix|conhecimento">Acrobacia</option>
+                <option value="Artes|4|Pág. 184|fix|conhecimento">Artes</option>
+                <option value="Ciências Biológicas|4|Pág. 184|fix|conhecimento">Ciências Biológicas</option>
+                <option value="Mundo Corporativo|4|Pág. 184|fix|conhecimento">Mundo Corporativo</option>
+                <option value="Diplomacia|4|Pág. 185|fix|conhecimento">Diplomacia</option>
+                <option value="Engenharia|4|Pág. 185|fix|conhecimento">Engenharia</option>
+                <option value="Espionagem|4|Pág. 185|fix|conhecimento">Espionagem</option>
+                <option value="Estratégia|4|Pág. 185|fix|conhecimento">Estratégia</option>
+                <option value="Investigação|4|Pág. 186|fix|conhecimento">Investigação</option>
+                <option value="Liderança|4|Pág. 186|fix|conhecimento">Liderança</option>
+                <option value="Medicina|4|Pág. 186|fix|conhecimento">Medicina</option>
+                <option value="Mundo do Crime|4|Pág. 186|fix|conhecimento">Mundo do Crime</option>
+                <option value="Ocultismo|4|Pág. 186|fix|conhecimento">Ocultismo</option>
+                <option value="Pilotagem|4|Pág. 187|fix|conhecimento">Pilotagem</option>
+                <option value="Psicologia|4|Pág. 187|fix|conhecimento">Psicologia</option>
+                <option value="Subterfúgio|4|Pág. 187|fix|conhecimento">Subterfúgio</option>
+                <option value="Sobrevivência|4|Pág. 187|fix|conhecimento">Sobrevivência</option>
+                <option value="Tecnologia|4|Pág. 188|fix|conhecimento">Tecnologia</option>
             </optgroup>
 
             <optgroup label="Traços Simples (4 PAX - Pág. 189-190)">
@@ -449,14 +527,64 @@
     </div>
     <div id="equip-container"></div>
 
+    <h2>LIMITAÇÕES DO HERÓI (PÁGS. 196-197)</h2>
+    <div class="add-bar">
+        <select id="limitSelect" style="flex: 3;">
+            <option value="">-- SELECIONE UMA LIMITAÇÃO --</option>
+            <option value="Elemento (Vulnerabilidade/Anulação)">Elemento (Vulnerabilidade ou Anulação)</option>
+            <option value="Som (Vulnerabilidade/Fraqueza)">Som (Vulnerabilidade ou Fraqueza)</option>
+            <option value="Cor (Vulnerabilidade)">Cor (Vulnerabilidade)</option>
+            <option value="Código de Conduta (Fraqueza)">Código de Conduta (Fraqueza)</option>
+            <option value="Conectividade (Anulação)">Conectividade (Anulação)</option>
+            <option value="Magia (Vulnerabilidade)">Magia (Vulnerabilidade)</option>
+            <option value="Dia/Noite (Debilitação)">Dia/Noite (Debilitação)</option>
+            <option value="Anacronismo (Impossibilidade)">Anacronismo (Impossibilidade)</option>
+            <option value="Plantas (Vulnerabilidade)">Plantas (Vulnerabilidade)</option>
+            <option value="Palavra-Chave (Anulação)">Palavra-Chave (Anulação)</option>
+            <option value="Ilusões (Fraqueza)">Ilusões (Fraqueza)</option>
+            <option value="Símbolo (Fraqueza)">Símbolo (Fraqueza)</option>
+            <option value="Fonte de Energia (Anulação)">Fonte de Energia (Anulação)</option>
+            <option value="Pessoa Importante (Fraqueza)">Pessoa Importante (Fraqueza)</option>
+            <option value="Bateria (Anulação)">Bateria (Anulação)</option>
+            <option value="Excesso de Confiança (Fraqueza)">Excesso de Confiança (Fraqueza)</option>
+            <option value="Poder Incontrolável (Anulação)">Poder Incontrolável (Anulação)</option>
+            <option value="Fisiologia Exótica (Debilitação)">Fisiologia Exótica (Debilitação)</option>
+            <option value="Paranoia (Fraqueza)">Paranoia (Fraqueza)</option>
+            <option value="Fobia (Fraqueza)">Fobia (Fraqueza)</option>
+            <option value="Limitação Customizada">-- OUTRA / CUSTOMIZADA --</option>
+        </select>
+        <button class="btn-add" onclick="addLimitFromSelect()">+ ADICIONAR</button>
+    </div>
+    <div id="limits-container"></div>
+
     <h2>STATUS DE COMBATE</h2>
     <div class="grid-2">
         <div class="combat-panel">
             <div class="grid-2">
-                <div class="input-group"><label>DETERMINAÇÃO (Base+Esp+Res)</label><input type="number" id="det" readonly style="color:var(--dc-red); font-weight:bold;"></div>
+                <div class="input-group">
+                    <label>DETERMINAÇÃO (Atual / Máx)</label>
+                    <div class="det-tracker">
+                        <button class="mini-btn" onclick="changeDet(-1)">-</button>
+                        <input type="number" id="det_current" value="12" style="color:var(--dc-red); width:60px;">
+                        <span style="color:#666;">/</span>
+                        <input type="number" id="det" readonly style="color:#aaa; width:60px;">
+                        <button class="mini-btn" onclick="changeDet(1)">+</button>
+                        <button class="mini-btn" onclick="resetDet()" title="Restaurar ao máximo">↺</button>
+                    </div>
+                </div>
+                <div class="input-group">
+                    <label>DET. EXTRA COMPRADA (2 PAX p/ +1)</label>
+                    <input type="number" id="det_extra" value="0" min="0" oninput="calcPax()">
+                </div>
                 <div class="input-group"><label>DEFESA (Base Tier)</label><input type="number" id="def" readonly></div>
                 <div class="input-group"><label>REDUÇÃO DANO (RD)</label><input type="number" id="rd" value="0"></div>
-                <div class="input-group"><label>INICIATIVA (Agi)</label><input type="number" id="init" readonly></div>
+                <div class="input-group"><label>BÔNUS DE ATAQUE (Tier)</label><input type="text" id="atk_bonus" readonly style="color:var(--dc-gold); font-weight:bold;"></div>
+                <div class="input-group"><label>DADO DE DANO (Tier)</label><input type="text" id="dmg_die" readonly style="color:var(--dc-gold); font-weight:bold;"></div>
+                <div class="input-group">
+                    <label>INICIATIVA</label>
+                    <input type="number" id="init" readonly>
+                    <span id="initHint" class="init-hint"></span>
+                </div>
             </div>
         </div>
         <div>
@@ -473,7 +601,7 @@
     <div class="editable-box" contenteditable="true" id="inventory" style="min-height: 150px;" placeholder="Liste aqui itens extras, dinheiro e detalhes de carga..."></div>
 
     <h2>ANOTAÇÕES GERAIS</h2>
-    <div class="editable-box" contenteditable="true" id="notes" style="min-height: 150px;" placeholder="Histórico, Limitação (Págs. 196-197), Identidade (Secreta/Pública), aliados, missões atuais..."></div>
+    <div class="editable-box" contenteditable="true" id="notes" style="min-height: 150px;" placeholder="Histórico, aliados, missões atuais..."></div>
 
     <h2>USO DE PONTOS DE ROTEIRO (PÁGS. 40-41)</h2>
     <div class="editable-box" style="font-size: 0.9rem; color: #aaa; min-height: 80px;">
@@ -493,19 +621,86 @@
     <button class="fab-btn btn-print" onclick="window.print()" data-tooltip="Gerar PDF">🖨️</button>
 </div>
 
+<script src="dados.js"></script>
 <script>
     const TIERS = {
-        'D': { num: 1, pax: 40,  det: 12, def: 15, attrLimit: 6,  powerLimit: 2 },
-        'C': { num: 2, pax: 60,  det: 15, def: 18, attrLimit: 9,  powerLimit: 3 },
-        'B': { num: 3, pax: 100, det: 20, def: 21, attrLimit: 12, powerLimit: 4 },
-        'A': { num: 4, pax: 150, det: 30, def: 25, attrLimit: 18, powerLimit: 5 },
-        'S': { num: 5, pax: 250, det: 50, def: 30, attrLimit: 21, powerLimit: 5 }
+        'D': { num: 1, pax: 40,  det: 12, def: 15, atk: '+1', dmg: '1d6',  attrLimit: 6,  powerLimit: 2 },
+        'C': { num: 2, pax: 60,  det: 15, def: 18, atk: '+2', dmg: '1d6',  attrLimit: 9,  powerLimit: 3 },
+        'B': { num: 3, pax: 100, det: 20, def: 21, atk: '+3', dmg: '1d8',  attrLimit: 12, powerLimit: 4 },
+        'A': { num: 4, pax: 150, det: 30, def: 25, atk: '+4', dmg: '1d8',  attrLimit: 18, powerLimit: 5 },
+        'S': { num: 5, pax: 250, det: 50, def: 30, atk: '+5', dmg: '1d12', attrLimit: 21, powerLimit: 5 }
     };
+
+    const ORIGENS_INFO = {
+        "Amazona": "<b>Kit:</b> Resistência Aprimorada, Superforça, Treinamento Marcial, Velocidade Sobre-Humana.<br><b>Bônus:</b> Braceletes da Submissão G1, Traço Perene, G1 em Armas Brancas ou Atirador, Irmandade (+maior Tier em Det. com outra Amazona).",
+        "Atlante": "<b>Kit:</b> Aquamancia, Resistência Aprimorada, Superforça, Armas Brancas, Velocidade Sobre-Humana.<br><b>Bônus:</b> Respira sob a água, Velocidade Sobre-Humana G1 submerso (+1 se já tiver), +Tier em Ataque com armas atlantes.",
+        "Clone": "<b>Kit:</b> Poderes de um Herói/Vilão matriz (máx. G4) + 1 Superpoder extra (sem limite de G4) + 1 Conhecimento da matriz.<br><b>Limitação:</b> Em Corte Editorial (1 no d20), Teste de Res ou sofre Dado de Dano (mitiga marcando 1 Condição e ganha poder aleatório).",
+        "Construto": "<b>Kit:</b> Autossustento, Disparo Energético, Exoesqueleto, 1 Manipulação Elemental, Superforça, Resistência Aprimorada, Tecnopatia, Voo.<br><b>Melhoria (escolha 1):</b> Computador Embutido (Tecnologia), Arma Acoplada (+Tier Precisão/Dano) ou IA Tática.",
+        "Homo Magi": "<b>Kit:</b> Campo de Força, Ilusionismo, Magia, Portais, Voo.<br><b>Bônus:</b> Conhecimento Ocultismo + <b>-1 PAX/Grau</b> automático na 1ª Tradição Mágica.",
+        "Humano": "<b>Kit:</b> Artefato, Tecnologia, Magia (Artes Ocultas/Pacto das Trevas), Treinamento Marcial.<br><b>Bônus:</b> 1 Conhecimento e 1 Traço Simples grátis. <b>Regra:</b> Não pode comprar Poderes fora do Kit.",
+        "Kryptoniano": "<b>Kit:</b> Autossustento, Disparo Energético, Invulnerabilidade, Resistência Aprimorada, Sentidos Aprimorados, Superforça, Supersopro, Velocidade Sobre-Humana, Voo.<br><b>Bônus:</b> +Tier em Potência e RD (aplicado automaticamente). <b>Limitação:</b> Kryptonita / Sol Vermelho / sem sol amarelo.",
+        "Marciano": "<b>Kit:</b> Disparo Energético, Invisibilidade, Intangibilidade, Metamorfose Corporal, Regeneração, Resistência Aprimorada, Sentidos Aprimorados, Superforça, Telecinese, Telepatia, Velocidade Sobre-Humana, Voo.<br><b>Limitação (Pirofobia):</b> Assustado próximo a fogo; Vulnerável ao sofrer Dano de fogo.",
+        "Meta-Animal": "<b>Kit:</b> Empatia Animal, Presas/Garras, Mimetismo Animal, Treinamento Marcial, Resistência Aprimorada, Sentidos Aprimorados, Hiperosmia, Superforça, Velocidade Sobre-Humana.<br><b>Bônus:</b> G1 Presas/Garras ou Sentidos +1 Dano natural; Vantagem rastrear/emboscadas. <b>Limitação:</b> Vulnerável a pulsos sônicos, luz/som e gás.",
+        "Metahumano": "<b>Kit:</b> Qualquer Superpoder (exceto Força de Aceleração). Apenas 1 Poder no Grau máximo do Tier; demais 1 Grau abaixo.<br><b>Obrigatório:</b> Deve adotar uma Limitação.",
+        "Mítico": "<b>Kit:</b> Autossustento, Disparo Energético, Empatia Sombria, Invulnerabilidade, Magia, Sombras, O Verde, Regeneração, Resistência Aprimorada, Sentidos Aprimorados, Superforça, Teletransporte, Velocidade Sobre-Humana.<br><b>Bônus:</b> Ocultismo. <b>Limitação:</b> Fonte de Poder + 1 Vulnerabilidade.",
+        "Novo Deus": "<b>Kit:</b> Autossustento, Invulnerabilidade, Resistência Aprimorada, Sentidos Aprimorados, Superforça, Treinamento Marcial, Velocidade Sobre-Humana, Voo.<br><b>Bônus:</b> Traço Perene, Autossustento G1 grátis; no Tier A compra 1 Poder fora do Kit sem dobrar PAX. <b>Limitação:</b> Vulnerável a Rádion (sem RD, 2× Dano).",
+        "Velocista": "<b>Kit:</b> Força de Aceleração, Intangibilidade, Manipulação Cronal, Eletrocinese, Resistência Aprimorada, Regeneração (não pode comprar fora do Kit).<br><b>Bônus:</b> Força de Aceleração G1 grátis. <b>Limitação:</b> Vulnerável a Dano Elemental de Frio.",
+        "Tamaraneano": "<b>Kit:</b> Disparo Energético, Resistência Aprimorada, Superforça, Treinamento Marcial, Voo.<br><b>Bônus:</b> Assimilação Tátil (idiomas), Empatia Volátil (1x/Cena Vantagem), sobrevive no vácuo. <b>Limitação:</b> Privação Ultravioleta (3 Rodadas no escuro/gelo desativam Voo e Disparo).",
+        "Thanagariano": "<b>Kit:</b> Superforça, Resistência Aprimorada, Sentidos Aprimorados, Treinamento Marcial, Voo.<br><b>Bônus:</b> Asas de Metal Enésimo (Voo G1 grátis) e Armas Brancas G1 grátis."
+    };
+
+    const ARQUETIPOS_INFO = {
+        "O Anti-Herói": "<b>Limitação (Má Reputação):</b> Em Cenas de Resgate, o custo de Determinação de Poderes aumenta em +2.",
+        "Avatar Escolhido": "<b>Limitação (Vontade Superior):</b> Início da Edição role 1d20; em 7 ou menos, recebe objetivo da entidade (falhar remove Poderes).",
+        "Campeão do Amanhã": "<b>Limitação (Código de Conduta):</b> Quebrar seu código (Dar o Exemplo, Lei ou Proteção) zera sua Determinação.",
+        "Cavaleiro das Trevas": "<b>Limitação (Pés no Chão):</b> Apenas Treinamento Marcial e Tecnologia podem passar do Grau 1.",
+        "O Detetive": "<b>Limitação (Caso Arquivado):</b> 1x/Edição, obsessão impõe Desvantagem em rolagens sociais até o fim da Cena.",
+        "Emissário da Paz": "<b>Limitação (Código do Diplomata):</b> Não pode atacar preventivamente nem negar rendição na última Condição (zera Determinação).",
+        "Enfurecido": "<b>Limitação (Efeito Colateral):</b> Não pode ajudar civis até a ameaça estar totalmente neutralizada.",
+        "O Gênio": "<b>Limitação (Entrando em Parafuso):</b> Iniciativa calculada como <b>10 + Agilidade - Mente</b> (aplicado automaticamente).",
+        "Herdeiro do Manto": "<b>Limitação (Peso da Expectativa):</b> 1x/Edição, ao ser comparado ao seu manto, marca 1 Condição.",
+        "O Nobre": "<b>Limitação (Pesada é a Coroa):</b> Início da Edição role 1d20; em 5 ou menos, crises do reino consomem seu tempo.",
+        "O Novato": "<b>Limitação (Inexperiência):</b> Na 1ª Rodada de Combate ou Resgate, custo de Determinação das habilidades aumenta em +2.",
+        "O Performista": "<b>Limitação (Natureza Performática):</b> Em locais vazios sem plateia/civis/vilões, custos de Determinação aumentam em +2.",
+        "O Revolucionário": "<b>Limitação (Manifesto):</b> Agir contra seu Manifesto zera sua Determinação até o fim da Cena.",
+        "Soldado da Causa": "<b>Limitação (O Dever Chama):</b> 1x/Edição, o Editor pode removê-lo da Cena por 1 Rodada por ordens da organização.",
+        "O Viajante": "<b>Limitação (Desconexão):</b> Penalidade de -2 em Testes sociais com pessoas que desconhecem sua realidade."
+    };
+
+    const LIMITACOES_DESC = {
+        "Elemento (Vulnerabilidade/Anulação)": "Afetado por um elemento específico (fogo, gelo, água, eletricidade, etc.). Recebe Status Vulnerável ou tem Poderes Anulados.",
+        "Som (Vulnerabilidade/Fraqueza)": "Sensível a certas frequências sonoras: sofre o dobro de Dano ou recebe o Status Enfraquecido.",
+        "Cor (Vulnerabilidade)": "Suscetível a uma cor específica: recebe o Status Vulnerável contra ataques/efeitos dessa cor.",
+        "Código de Conduta (Fraqueza)": "Segue uma diretriz rígida. Se falhar em segui-la, fica Abalado até a próxima Edição.",
+        "Conectividade (Anulação)": "Precisa de conexão (rede, natureza, etc.) para usar seus Poderes.",
+        "Magia (Vulnerabilidade)": "Recebe o Status Vulnerável quando for alvo de efeitos mágicos.",
+        "Dia/Noite (Debilitação)": "Enquanto exposto à luz solar (ou escuridão), recebe a Condição Cansado e não se recupera dela.",
+        "Anacronismo (Impossibilidade)": "Não pode ter Traços/Conhecimentos tecnológicos, falha automaticamente com tecnologia e sofre +1 Dado de Dano dela.",
+        "Plantas (Vulnerabilidade)": "Recebe o Status Vulnerável contra ataques ou efeitos que façam uso direto de plantas.",
+        "Palavra-Chave (Anulação)": "Precisa gastar 2 Ações proferindo sua Palavra-Chave para ativar/desativar Poderes.",
+        "Ilusões (Fraqueza)": "Recebe o Status Abalado quando exposto a ilusões.",
+        "Símbolo (Fraqueza)": "Recebe o Status Abalado quando exposto a um símbolo específico.",
+        "Fonte de Energia (Anulação)": "Sem contato com sua fonte (Sol Amarelo, Bateria, etc.), fica sem Poderes até o fim da Cena.",
+        "Pessoa Importante (Fraqueza)": "Se um Vilão ameaçar sua pessoa importante, recebe o Status Abalado.",
+        "Bateria (Anulação)": "Se sua Determinação chegar a 0, precisa de uma Cena de Interlúdio para recarregar os Poderes.",
+        "Excesso de Confiança (Fraqueza)": "1x/Cena, o Editor pode impor Desvantagem em um ataque ou defesa por excesso de confiança.",
+        "Poder Incontrolável (Anulação)": "Sob grande estresse, Teste de Espírito ou seus Poderes são Anulados por 1 Rodada.",
+        "Fisiologia Exótica (Debilitação)": "Se privado de sua necessidade biológica por mais de 1 Edição, recebe o Status Exausto.",
+        "Paranoia (Fraqueza)": "Em situações que exijam confiança cega, Teste Desafiador de Mente ou fica Abalado.",
+        "Fobia (Fraqueza)": "Diante da fonte da fobia, Teste Desafiador de Mente com Desvantagem ou fica Assustado pela Cena.",
+        "Limitação Customizada": "Descreva a fraqueza e sua consequência (Vulnerabilidade, Fraqueza, Anulação, Debilitação ou Impossibilidade)."
+    };
+
+    const MAGIC_TRADITIONS = ["Feitiçaria", "Artes Ocultas", "Pacto das Trevas"];
+    const BILIONARIO_ITEMS = ["Base de Operações", "Fortaleza Oculta", "Veículo Especial", "Veículo Lendário"];
+    const CONHECIMENTOS_LIST = ["Acadêmico","Acrobacia","Artes","Ciências Biológicas","Mundo Corporativo","Diplomacia","Engenharia","Espionagem","Estratégia","Investigação","Liderança","Medicina","Mundo do Crime","Ocultismo","Pilotagem","Psicologia","Subterfúgio","Sobrevivência","Tecnologia"];
+
     let currentTier = 'D';
+    let lastDetMax = 12;
 
     function setTier(btn, tier) {
         document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
+        if(btn) btn.classList.add('active');
         currentTier = tier;
         document.getElementById('rankDisplay').innerText = tier;
         document.getElementById('paxMaxDisplay').innerText = TIERS[tier].pax;
@@ -518,13 +713,40 @@
     function changeRoteiro(delta) {
         const el = document.getElementById('roteiroVal');
         let val = parseInt(el.innerText) || 0;
-        val += delta;
-        if (val < 0) val = 0;
+        val = Math.max(0, val + delta);
         el.innerText = val;
+    }
+
+    function changeDet(delta) {
+        const el = document.getElementById('det_current');
+        const max = parseInt(document.getElementById('det').value) || 0;
+        let val = parseInt(el.value) || 0;
+        val = Math.max(0, Math.min(max, val + delta));
+        el.value = val;
+    }
+
+    function resetDet() {
+        document.getElementById('det_current').value = document.getElementById('det').value;
     }
     
     function toggleCrisis() {
         document.getElementById('crisisBtn').classList.toggle('active');
+    }
+
+    function updateOriginArchetypeRef() {
+        const origin = document.getElementById('origin').value;
+        const arch = document.getElementById('archetype').value;
+        const box = document.getElementById('originArchetypeRef');
+        let html = '';
+        if (origin && ORIGENS_INFO[origin]) {
+            html += `<div><b>ORIGEM — ${origin.toUpperCase()}:</b><br>${ORIGENS_INFO[origin]}</div>`;
+        }
+        if (arch && ARQUETIPOS_INFO[arch]) {
+            if (html) html += '<div class="ref-sep"></div>';
+            html += `<div><b>ARQUÉTIPO — ${arch.toUpperCase()}:</b><br>${ARQUETIPOS_INFO[arch]}</div>`;
+        }
+        box.innerHTML = html;
+        box.style.display = html ? 'block' : 'none';
     }
 
     function applyOriginLogic() {
@@ -537,35 +759,62 @@
             potBonusInput.value = tierNum;
             rdInput.value = tierNum;
         }
+        updateOriginArchetypeRef();
         calcPax();
     }
 
     function addFromSelect() {
-        const select = document.getElementById('powerSelect');
-        processAdd(select, 'powers-container');
+        processAdd(document.getElementById('powerSelect'), 'powers-container');
     }
     
     function addEquipFromSelect() {
-        const select = document.getElementById('equipSelect');
-        processAdd(select, 'equip-container', true);
+        processAdd(document.getElementById('equipSelect'), 'equip-container', true);
+    }
+
+    function addLimitFromSelect() {
+        const select = document.getElementById('limitSelect');
+        const val = select.value;
+        if (!val) return;
+        createLimitCard(val, LIMITACOES_DESC[val] || '');
+        select.value = '';
+    }
+
+    function createLimitCard(name, desc = '') {
+        const container = document.getElementById('limits-container');
+        const div = document.createElement('div');
+        div.className = 'power-card limit-card';
+        div.innerHTML = `
+            <button class="btn-remove" onclick="this.parentElement.remove()">✕</button>
+            <div class="power-header">
+                <div class="power-name">${name}</div>
+                <div class="power-meta">Págs. 196-197</div>
+            </div>
+            <div class="editable-box p-desc" contenteditable="true" placeholder="Detalhes da Limitação...">${desc}</div>
+        `;
+        container.appendChild(div);
     }
 
     function processAdd(select, containerId, isEquip = false) {
         const val = select.value;
         if(!val) return;
         const parts = val.split('|');
-        const autoDesc = (window.DESCRICOES && window.DESCRICOES[parts[0]]) ? window.DESCRICOES[parts[0]] : '';
-        createPowerCard(parts[0], parseInt(parts[1]), parts[2], parts[3] || 'grad', containerId, autoDesc, null, isEquip);
+        const name = parts[0];
+        const autoDesc = (window.DESCRICOES && window.DESCRICOES[name]) ? window.DESCRICOES[name] : '';
+        createPowerCard(name, parseInt(parts[1]), parts[2], parts[3] || 'grad', containerId, autoDesc, null, isEquip, false, null, false, false, parts[4] || '');
         select.value = "";
     }
 
-    function createPowerCard(name, cost, page, type, containerId, savedDesc = '', savedCost = null, isEquip = false, isFree = false, savedGrade = null) {
+    function createPowerCard(name, cost, page, type, containerId, savedDesc = '', savedCost = null, isEquip = false, isFree = false, savedGrade = null, isOutOfKit = false, isPowerLimit = false, category = '') {
         const container = document.getElementById(containerId);
         const div = document.createElement('div');
         div.className = isEquip ? 'power-card equip' : 'power-card';
         div.dataset.base = cost;
         div.dataset.type = type;
+        div.dataset.cat = category || (CONHECIMENTOS_LIST.includes(name) ? 'conhecimento' : '');
         
+        const isGrad = (type === 'grad' || type === 'gradCustom');
+        const isArtefato = (div.dataset.cat === 'artefato');
+
         let costInput = '';
         if (type === 'fix') {
             costInput = `<input type="number" class="p-cost" value="${cost}" readonly style="width:50px;"> PAX`;
@@ -577,26 +826,36 @@
             const g = savedGrade || 1;
             const b = cost || 0;
             const total = savedCost !== null ? savedCost : (g * b);
-            costInput = `Grau: <input type="number" class="p-grade" value="${g}" min="1" max="5" style="width:45px;" oninput="updateCustomPowerCost(this)"> × <input type="number" class="p-base-edit" value="${b}" min="0" style="width:45px;" placeholder="PAX" oninput="updateCustomPowerCost(this)"> = <span class="p-total">${total}</span> PAX`;
+            costInput = `Grau: <input type="number" class="p-grade" value="${g}" min="1" max="5" style="width:45px;" oninput="syncBaseEdit(this)"> × <input type="number" class="p-base-edit" value="${b}" min="0" style="width:45px;" placeholder="PAX" oninput="syncBaseEdit(this)"> = <span class="p-total">${total}</span> PAX`;
         } else {
-            const initialVal = savedCost || cost;
-            const initialGrade = savedGrade || (cost > 0 ? (initialVal / cost) : 1);
-            costInput = `Grau: <input type="number" class="p-grade" value="${initialGrade || 1}" min="1" max="5" style="width:50px;" onchange="updatePowerCost(this, ${cost})"> = <span class="p-total">${initialVal}</span> PAX`;
+            const initialVal = savedCost !== null ? savedCost : cost;
+            const initialGrade = savedGrade || (cost > 0 ? Math.max(1, Math.round(initialVal / cost)) : 1);
+            costInput = `Grau: <input type="number" class="p-grade" value="${initialGrade}" min="1" max="5" style="width:50px;" oninput="calcPax()"> = <span class="p-total">${initialVal}</span> PAX`;
         }
-        
-        const checked = isFree ? 'checked' : '';
+
+        const extraMods = (isGrad && !isEquip) ? `
+            <label title="Dobra o custo em PAX por Grau (Pág. 53)">
+                <input type="checkbox" class="out-kit-check" onchange="calcPax()" ${isOutOfKit ? 'checked' : ''}> Fora do Kit (2×)
+            </label>
+            ${!isArtefato ? `<label title="Regra Opcional (Pág. 197): -1 PAX/Grau (mín. 2 PAX)">
+                <input type="checkbox" class="limit-mod-check" onchange="calcPax()" ${isPowerLimit ? 'checked' : ''}> Limitação (-1 PAX/Grau)
+            </label>` : ''}
+        ` : '';
 
         div.innerHTML = `
             <button class="btn-remove" onclick="removePower(this)">✕</button>
             <div class="power-header">
-                <div class="power-name">${name}</div>
+                <div class="power-name">${name}<span class="auto-badge-slot"></span></div>
                 <div class="power-meta">${page}</div>
                 <div class="cost-ctrl">
                     ${costInput}
-                    <label style="display:inline; font-size:0.7rem; color:#aaa; margin:0;">
-                        <input type="checkbox" class="free-check" onchange="calcPax()" ${checked}> Gratuito/Origem
-                    </label>
                 </div>
+            </div>
+            <div class="mod-checks">
+                <label>
+                    <input type="checkbox" class="free-check" onchange="calcPax()" ${isFree ? 'checked' : ''}> Gratuito / Origem
+                </label>
+                ${extraMods}
             </div>
             <div class="editable-box p-desc" contenteditable="true" placeholder="Descrição...">${savedDesc}</div>
             <div class="limit-text">⚠️ ERRO: LIMITE DE GRAU (${TIERS[currentTier].powerLimit}) EXCEDIDO!</div>
@@ -606,20 +865,10 @@
         calcPax();
     }
 
-    function updatePowerCost(input, base) {
-        const grade = parseInt(input.value) || 1;
-        const total = grade * base;
-        input.parentElement.querySelector('.p-total').innerText = total;
-        calcPax();
-    }
-
-    function updateCustomPowerCost(input) {
-        const ctrl = input.parentElement;
-        const card = ctrl.closest('.power-card');
-        const grade = parseInt(ctrl.querySelector('.p-grade').value) || 1;
-        const base = parseInt(ctrl.querySelector('.p-base-edit').value) || 0;
-        card.dataset.base = base;
-        ctrl.querySelector('.p-total').innerText = grade * base;
+    function syncBaseEdit(input) {
+        const card = input.closest('.power-card');
+        const baseEdit = card.querySelector('.p-base-edit');
+        if (baseEdit) card.dataset.base = parseInt(baseEdit.value) || 0;
         calcPax();
     }
 
@@ -628,6 +877,16 @@
     function calcPax() {
         let totalSpent = 0;
         const tierData = TIERS[currentTier];
+        const origin = document.getElementById('origin').value;
+        const arch = document.getElementById('archetype').value;
+
+        // Detecta Traços que concedem descontos automáticos
+        const allPowerNames = Array.from(document.querySelectorAll('#powers-container .power-name'))
+            .map(el => el.childNodes[0].nodeValue.trim());
+        const hasIntelecto = allPowerNames.includes("Intelecto Brilhante");
+        const hasBilionario = allPowerNames.includes("Bilionário");
+        const isHomoMagi = (origin === 'Homo Magi');
+        let homoMagiUsed = false;
 
         // 1. ATRIBUTOS
         document.querySelectorAll('.stat-box').forEach(box => {
@@ -647,26 +906,66 @@
             }
         });
 
-        // 2. PODERES & VALIDAÇÃO
-        document.querySelectorAll('.power-card').forEach(card => {
+        // 2. DETERMINAÇÃO EXTRA (2 PAX por +1)
+        const detExtra = Math.max(0, parseInt(document.getElementById('det_extra').value) || 0);
+        totalSpent += detExtra * 2;
+
+        // 3. PODERES, TRAÇOS, CONHECIMENTOS & EQUIPAMENTOS
+        document.querySelectorAll('#powers-container .power-card, #equip-container .power-card').forEach(card => {
+            const name = card.querySelector('.power-name').childNodes[0].nodeValue.trim();
+            const type = card.dataset.type || 'grad';
+            const cat = card.dataset.cat || '';
+            const baseCost = parseInt(card.dataset.base) || 0;
             const gradeInput = card.querySelector('.p-grade');
-            card.classList.remove('limit-error'); card.classList.remove('limit-warning');
-            if(gradeInput) {
+            const badgeSlot = card.querySelector('.auto-badge-slot');
+            if (badgeSlot) badgeSlot.innerHTML = '';
+
+            card.classList.remove('limit-error');
+            card.classList.remove('limit-warning');
+
+            const isFree = card.querySelector('.free-check')?.checked || false;
+            const isOutOfKit = card.querySelector('.out-kit-check')?.checked || false;
+            const isPowerLimit = card.querySelector('.limit-mod-check')?.checked || false;
+
+            let cardCost = 0;
+
+            if (type === 'grad' || type === 'gradCustom') {
                 const grade = parseInt(gradeInput.value) || 1;
-                if(grade > tierData.powerLimit) card.classList.add('limit-error');
+                if (grade > tierData.powerLimit) card.classList.add('limit-error');
+
+                let effBase = baseCost;
+                if (isOutOfKit) effBase = effBase * 2;
+                if (isPowerLimit && cat !== 'artefato' && effBase > 0) effBase = Math.max(2, effBase - 1);
+
+                if (isHomoMagi && !homoMagiUsed && MAGIC_TRADITIONS.includes(name) && effBase > 1) {
+                    effBase = effBase - 1;
+                    homoMagiUsed = true;
+                    if (badgeSlot) badgeSlot.innerHTML = '<span class="auto-badge">Homo Magi -1/Grau</span>';
+                }
+
+                const rawTotal = grade * effBase;
+                card.querySelector('.p-total').innerText = rawTotal;
+                cardCost = isFree ? Math.max(0, rawTotal - effBase) : rawTotal;
+            } else if (type === 'fix') {
+                let effCost = baseCost;
+                if (cat === 'conhecimento' && hasIntelecto) {
+                    effCost = Math.max(1, Math.floor(baseCost / 2));
+                    if (badgeSlot) badgeSlot.innerHTML = '<span class="auto-badge">Intelecto Brilhante 50%</span>';
+                } else if (BILIONARIO_ITEMS.includes(name) && hasBilionario) {
+                    effCost = Math.max(1, baseCost - 3);
+                    if (badgeSlot) badgeSlot.innerHTML = '<span class="auto-badge">Bilionário -3 PAX</span>';
+                }
+                const costEl = card.querySelector('.p-cost');
+                if (costEl) costEl.value = effCost;
+                cardCost = isFree ? 0 : effCost;
+            } else if (type === 'Custom') {
+                const val = parseInt(card.querySelector('.p-cost').value) || 0;
+                cardCost = isFree ? 0 : val;
+            } else if (type === 'Action') {
+                cardCost = 0;
             }
 
-            let cost = 0;
-            let baseCost = parseInt(card.dataset.base) || 0;
-            if (card.querySelector('.p-total')) cost = parseInt(card.querySelector('.p-total').innerText) || 0;
-            else if (card.querySelector('.p-cost')) cost = parseInt(card.querySelector('.p-cost').value) || 0;
-
-            if(card.querySelector('.free-check').checked) {
-                let discountedCost = cost - baseCost;
-                totalSpent += (discountedCost > 0 ? discountedCost : 0);
-            } else {
-                if (card.dataset.type !== 'Action') totalSpent += cost;
-            }
+            totalSpent += cardCost;
         });
 
         document.getElementById('paxSpentDisplay').innerText = Math.ceil(totalSpent);
@@ -674,22 +973,40 @@
         if(totalSpent > tierData.pax) { status.innerText = "⚠️ EXCEDIDO!"; status.className = "pax-status over"; }
         else { status.innerText = "OK"; status.className = "pax-status ok"; }
 
-        // Derivados (Livro Básico: Determinação = Base + Esp + Res)
-        const esp = parseInt(document.getElementById('esp_base').value||0) + parseInt(document.getElementById('esp_bonus').value||0);
-        const res = parseInt(document.getElementById('res_base').value||0) + parseInt(document.getElementById('res_bonus').value||0);
-        const agi = parseInt(document.getElementById('agi_base').value||0) + parseInt(document.getElementById('agi_bonus').value||0);
-        
-        document.getElementById('det').value = tierData.det + esp + res;
+        // 4. STATUS DERIVADOS
+        const esp = (parseInt(document.getElementById('esp_base').value)||0) + (parseInt(document.getElementById('esp_bonus').value)||0);
+        const res = (parseInt(document.getElementById('res_base').value)||0) + (parseInt(document.getElementById('res_bonus').value)||0);
+        const agi = (parseInt(document.getElementById('agi_base').value)||0) + (parseInt(document.getElementById('agi_bonus').value)||0);
+        const men = (parseInt(document.getElementById('men_base').value)||0) + (parseInt(document.getElementById('men_bonus').value)||0);
+
+        const newDetMax = tierData.det + esp + res + detExtra;
+        const detCurEl = document.getElementById('det_current');
+        if (parseInt(detCurEl.value) === lastDetMax || detCurEl.value === '') {
+            detCurEl.value = newDetMax;
+        }
+        lastDetMax = newDetMax;
+
+        document.getElementById('det').value = newDetMax;
         document.getElementById('def').value = tierData.def;
-        document.getElementById('init').value = agi;
+        document.getElementById('atk_bonus').value = tierData.atk;
+        document.getElementById('dmg_die').value = tierData.dmg;
+
+        if (arch === 'O Gênio') {
+            document.getElementById('init').value = 10 + agi - men;
+            document.getElementById('initHint').innerText = 'Fórmula O Gênio (10 + Agi - Men)';
+        } else {
+            document.getElementById('init').value = agi;
+            document.getElementById('initHint').innerText = '';
+        }
     }
 
     function saveSheet() {
-        const data = { inputs: {}, content: {}, powers: [], equips: [], conditions: [], tier: '' };
-        document.querySelectorAll('input:not(.p-grade):not(.p-base-edit):not(.p-cost):not(.attr-base):not(.attr-bonus):not(.free-check):not(#fileInput), select').forEach(el => { if(el.id && el.id !== 'powerSelect' && el.id !== 'equipSelect') data.inputs[el.id] = el.value; });
+        const data = { inputs: {}, content: {}, powers: [], equips: [], limits: [], conditions: [], tier: '' };
+        document.querySelectorAll('input:not(.p-grade):not(.p-base-edit):not(.p-cost):not(.attr-base):not(.attr-bonus):not(.free-check):not(.out-kit-check):not(.limit-mod-check):not(#fileInput), select').forEach(el => {
+            if(el.id && !['powerSelect','equipSelect','limitSelect'].includes(el.id)) data.inputs[el.id] = el.value;
+        });
         const attrs = {};
-        document.querySelectorAll('.attr-base').forEach(el => attrs[el.id] = el.value);
-        document.querySelectorAll('.attr-bonus').forEach(el => attrs[el.id] = el.value);
+        document.querySelectorAll('.attr-base, .attr-bonus').forEach(el => attrs[el.id] = el.value);
         data.attrs = attrs;
         document.querySelectorAll('.editable-box:not(.p-desc)').forEach(el => { if(el.id) data.content[el.id] = el.innerHTML; });
         data.tier = document.getElementById('tierValue').value;
@@ -699,6 +1016,12 @@
         
         document.querySelectorAll('#powers-container .power-card').forEach(card => extractCardData(card, data.powers));
         document.querySelectorAll('#equip-container .power-card').forEach(card => extractCardData(card, data.equips));
+        document.querySelectorAll('#limits-container .limit-card').forEach(card => {
+            data.limits.push({
+                name: card.querySelector('.power-name').innerText,
+                desc: card.querySelector('.p-desc').innerHTML
+            });
+        });
 
         const name = document.getElementById('heroName').value || 'heroi';
         const blob = new Blob([JSON.stringify(data)], {type: 'application/json'});
@@ -716,12 +1039,15 @@
         else if(card.querySelector('.p-cost')) costVal = parseInt(card.querySelector('.p-cost').value) || 0;
 
         array.push({
-            name: card.querySelector('.power-name').innerText,
+            name: card.querySelector('.power-name').childNodes[0].nodeValue.trim(),
             page: card.querySelector('.power-meta').innerText,
             cost: costVal,
             grade: gradeVal,
             desc: card.querySelector('.p-desc').innerHTML,
-            free: card.querySelector('.free-check').checked,
+            free: card.querySelector('.free-check')?.checked || false,
+            outOfKit: card.querySelector('.out-kit-check')?.checked || false,
+            powerLimit: card.querySelector('.limit-mod-check')?.checked || false,
+            cat: card.dataset.cat || '',
             type: type,
             base: parseInt(card.dataset.base) || 0
         });
@@ -740,29 +1066,33 @@
                 if(data.tier) setTier(document.querySelectorAll('.tier-btn')[['D','C','B','A','S'].indexOf(data.tier)], data.tier);
                 if(data.roteiro) document.getElementById('roteiroVal').innerText = data.roteiro;
                 if(data.crisis) document.getElementById('crisisBtn').classList.add('active');
+                else document.getElementById('crisisBtn').classList.remove('active');
                 
                 document.querySelectorAll('.condition-btn').forEach(el => el.classList.remove('active'));
                 if(data.conditions) data.conditions.forEach(i => { if(document.querySelectorAll('.condition-btn')[i]) document.querySelectorAll('.condition-btn')[i].classList.add('active'); });
                 
                 document.getElementById('powers-container').innerHTML = '';
-                if(data.powers) data.powers.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'powers-container', p.desc, p.cost, false, p.free, p.grade));
+                if(data.powers) data.powers.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'powers-container', p.desc, p.cost, false, p.free, p.grade, p.outOfKit, p.powerLimit, p.cat));
                 
                 document.getElementById('equip-container').innerHTML = '';
-                if(data.equips) data.equips.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'equip-container', p.desc, p.cost, true, p.free, p.grade));
+                if(data.equips) data.equips.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'equip-container', p.desc, p.cost, true, p.free, p.grade, false, false, p.cat));
 
-                setTimeout(() => {
-                   if(data.powers) data.powers.forEach((p, i) => document.querySelectorAll('#powers-container .free-check')[i].checked = p.free);
-                   if(data.equips) data.equips.forEach((p, i) => document.querySelectorAll('#equip-container .free-check')[i].checked = p.free);
-                   calcPax();
-                }, 100);
+                document.getElementById('limits-container').innerHTML = '';
+                if(data.limits) data.limits.forEach(l => createLimitCard(l.name, l.desc));
+
+                updateOriginArchetypeRef();
+                calcPax();
+                if (data.inputs && data.inputs.det_current !== undefined) {
+                    document.getElementById('det_current').value = data.inputs.det_current;
+                }
             } catch (err) { console.error(err); alert('Erro ao ler arquivo: ' + err.message); }
         };
         reader.readAsText(file);
         input.value = '';
     }
     
-    window.onload = () => calcPax();
+    window.onload = () => { updateOriginArchetypeRef(); calcPax(); };
 </script>
-<script src="dados.js"></script>
+
 </body>
 </html>
