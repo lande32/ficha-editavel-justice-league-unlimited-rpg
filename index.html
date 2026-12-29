@@ -67,14 +67,122 @@
             font-weight: bold;
         }
         .mini-btn:hover { background: rgba(245, 197, 24, 0.25); border-color: var(--dc-gold, #f5c518); }
-        .limit-card {
-            border-left: 3px solid var(--dc-red, #e53935) !important;
-        }
+        .limit-card { border-left: 3px solid var(--dc-red, #e53935) !important; }
         .init-hint {
             font-size: 0.68rem;
             color: var(--dc-gold, #f5c518);
             margin-top: 2px;
             display: block;
+        }
+        .search-filter {
+            width: 100%;
+            box-sizing: border-box;
+            margin-bottom: 8px;
+            padding: 8px 12px;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            color: #fff;
+            font-size: 0.85rem;
+        }
+        .search-filter:focus {
+            outline: none;
+            border-color: var(--dc-gold, #f5c518);
+        }
+        .status-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+        .status-chip {
+            background: rgba(255, 255, 255, 0.05);
+            color: #bbb;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 4px;
+            padding: 5px 9px;
+            font-size: 0.72rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .status-chip:hover { border-color: var(--dc-gold, #f5c518); color: #fff; }
+        .status-chip.active {
+            background: rgba(229, 57, 53, 0.25);
+            border-color: var(--dc-red, #e53935);
+            color: #ff8a80;
+            box-shadow: 0 0 8px rgba(229, 57, 53, 0.35);
+        }
+        .autosave-pill {
+            font-size: 0.7rem;
+            color: #777;
+            margin-left: 10px;
+            letter-spacing: 0.5px;
+        }
+        .autosave-pill.saved { color: #66bb6a; }
+        .btn-clear { background: #4a1c1c !important; }
+        .btn-clear:hover { background: #c62828 !important; }
+
+        /* Modal do Dado de Crise */
+        .crisis-modal-backdrop {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+        .crisis-modal-backdrop.open { display: flex; }
+        .crisis-modal {
+            background: #121622;
+            border: 2px solid var(--dc-red, #e53935);
+            border-radius: 8px;
+            max-width: 520px;
+            width: 100%;
+            padding: 20px;
+            color: #eee;
+            box-shadow: 0 0 30px rgba(229, 57, 53, 0.35);
+        }
+        .crisis-modal h3 {
+            margin: 0 0 10px 0;
+            color: var(--dc-red, #e53935);
+            letter-spacing: 1px;
+        }
+        .crisis-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 14px 0;
+        }
+        .crisis-actions button {
+            flex: 1;
+            min-width: 140px;
+            padding: 9px 12px;
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 4px;
+            background: rgba(255,255,255,0.07);
+            color: #fff;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .crisis-actions button.primary {
+            background: var(--dc-red, #e53935);
+            border-color: var(--dc-red, #e53935);
+        }
+        .crisis-actions button:hover { filter: brightness(1.15); }
+        .crisis-result {
+            background: rgba(0, 0, 0, 0.45);
+            border-left: 3px solid var(--dc-gold, #f5c518);
+            padding: 12px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            min-height: 60px;
+        }
+        @media print {
+            .search-filter, .autosave-pill, .crisis-modal-backdrop, .mini-btn { display: none !important; }
         }
     </style>
 </head>
@@ -92,6 +200,7 @@
             <span style="color:#666; font-size: 1.5rem;">/</span> 
             <span id="paxMaxDisplay" class="pax-value" style="color: #888;">40</span>
             <span id="paxStatus" class="pax-status"></span>
+            <span id="autosavePill" class="autosave-pill">Auto-save ativo</span>
         </div>
     </div>
     
@@ -104,7 +213,27 @@
                 <button class="roteiro-btn" onclick="changeRoteiro(1)">+</button>
             </div>
         </div>
-        <button id="crisisBtn" class="crisis-btn" onclick="toggleCrisis()">⚠️ CRISE</button>
+        <button id="crisisBtn" class="crisis-btn" onclick="openCrisisModal()">⚠️ CRISE</button>
+    </div>
+</div>
+
+<!-- Modal do Dado de Crise -->
+<div id="crisisModalBackdrop" class="crisis-modal-backdrop" onclick="if(event.target===this) closeCrisisModal()">
+    <div class="crisis-modal">
+        <h3>⚠️ DADO DE CRISE (PÁGS. 43-44)</h3>
+        <p style="font-size:0.82rem; color:#aaa; margin:0;">
+            Pontos de Roteiro gastos na Edição: <b id="crisisRoteiroMirror" style="color:var(--dc-gold)">0</b>.
+            Ao testar a Crise, rola-se <b>1d6</b>; se o resultado for menor ou igual aos Pontos gastos, o <b>Dado de Crise (1d20)</b> é ativado!
+        </p>
+        <div class="crisis-actions">
+            <button class="primary" onclick="rollCrisisCheck()">🎲 Testar Crise (1d6)</button>
+            <button onclick="rollCrisisTable()">💥 Rolar Tabela (1d20)</button>
+            <button onclick="toggleCrisisState()">Alternar Alerta</button>
+        </div>
+        <div id="crisisResult" class="crisis-result">Clique em um dos botões acima para rolar.</div>
+        <div style="text-align:right; margin-top:12px;">
+            <button class="mini-btn" onclick="closeCrisisModal()">Fechar</button>
+        </div>
     </div>
 </div>
 
@@ -206,6 +335,7 @@
     </div>
 
     <h2>PODERES, ARQUÉTIPOS, CONHECIMENTOS & TRAÇOS</h2>
+    <input type="text" id="powerSearch" class="search-filter" placeholder="🔍 Busca rápida (ex: voo, lanterna, investigacao, bilionario, campeao)..." oninput="filterSelect('powerSelect', this.value)">
     <div class="add-bar">
         <select id="powerSelect" style="flex: 3;">
             <option value="">-- SELECIONE UMA HABILIDADE --</option>
@@ -485,6 +615,7 @@
     <div id="powers-container"></div>
 
     <h2>EQUIPAMENTOS & ITENS</h2>
+    <input type="text" id="equipSearch" class="search-filter" placeholder="🔍 Filtrar armas, materiais, armaduras ou apetrechos..." oninput="filterSelect('equipSelect', this.value)">
     <div class="add-bar">
         <select id="equipSelect" style="flex: 3;">
             <option value="">-- SELECIONE EQUIPAMENTO --</option>
@@ -589,10 +720,29 @@
         </div>
         <div>
             <label>CONDIÇÕES (Pág. 38)</label>
-            <div style="display:grid; gap:5px;">
+            <div style="display:grid; gap:5px; margin-bottom:14px;">
                 <button class="condition-btn" onclick="toggleCond(this)">CANSADO</button>
                 <button class="condition-btn" onclick="toggleCond(this)">FERIDO</button>
                 <button class="condition-btn" onclick="toggleCond(this)">💀 K.O.</button>
+            </div>
+
+            <label>STATUS NEGATIVOS / TEMPORÁRIOS</label>
+            <div class="status-grid" id="statusGrid">
+                <button class="status-chip" onclick="toggleStatus(this)">ABALADO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">ADORMECIDO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">ASSUSTADO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">ATORDOADO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">CAÍDO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">CEGO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">CONFUSO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">ENFRAQUECIDO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">ENVOLTO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">EXAUSTO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">IMOBILIZADO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">INVISÍVEL</button>
+                <button class="status-chip" onclick="toggleStatus(this)">LENTO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">SANGRANDO</button>
+                <button class="status-chip" onclick="toggleStatus(this)">VULNERÁVEL</button>
             </div>
         </div>
     </div>
@@ -616,13 +766,16 @@
 
 <div class="action-bar">
     <input type="file" id="fileInput" accept=".json" style="display:none" onchange="loadSheet(this)">
-    <button class="fab-btn btn-save" onclick="saveSheet()" data-tooltip="Salvar">💾</button>
-    <button class="fab-btn btn-load" onclick="document.getElementById('fileInput').click()" data-tooltip="Carregar">📂</button>
+    <button class="fab-btn btn-save" onclick="saveSheet()" data-tooltip="Exportar JSON">💾</button>
+    <button class="fab-btn btn-load" onclick="document.getElementById('fileInput').click()" data-tooltip="Importar JSON">📂</button>
     <button class="fab-btn btn-print" onclick="window.print()" data-tooltip="Gerar PDF">🖨️</button>
+    <button class="fab-btn btn-clear" onclick="clearSheet()" data-tooltip="Nova Ficha">🗑️</button>
 </div>
 
 <script src="dados.js"></script>
 <script>
+    const STORAGE_KEY = 'jlu_rpg_sheet_v2';
+
     const TIERS = {
         'D': { num: 1, pax: 40,  det: 12, def: 15, atk: '+1', dmg: '1d6',  attrLimit: 6,  powerLimit: 2 },
         'C': { num: 2, pax: 60,  det: 15, def: 18, atk: '+2', dmg: '1d6',  attrLimit: 9,  powerLimit: 3 },
@@ -630,6 +783,29 @@
         'A': { num: 4, pax: 150, det: 30, def: 25, atk: '+4', dmg: '1d8',  attrLimit: 18, powerLimit: 5 },
         'S': { num: 5, pax: 250, det: 50, def: 30, atk: '+5', dmg: '1d12', attrLimit: 21, powerLimit: 5 }
     };
+
+    const CRISIS_TABLE = [
+        { n: 1,  name: "Perda dos Poderes!", desc: "Até o final da Edição, os Heróis perdem todos os seus Poderes (exceto habilidades genéticas/internas)." },
+        { n: 2,  name: "Crise de Identidade!", desc: "Algum efeito estranho atingiu os Heróis. Até o final da Cena, eles devem trocar de ficha com o jogador à sua esquerda." },
+        { n: 3,  name: "Eu, Maligno!", desc: "Uma versão sombria de um dos Heróis aparece." },
+        { n: 4,  name: "Múltiplas Crises!", desc: "Role 2d20 desta tabela; ambos os resultados acontecem simultaneamente." },
+        { n: 5,  name: "Catástrofe!", desc: "Uma catástrofe natural como um tsunami, terremoto ou furacão ameaça a cidade!" },
+        { n: 6,  name: "Opinião Pública Negativa!", desc: "Uma matéria de jornal fresquinha, e talvez não muito preocupada com a verdade, acabou de detonar o time." },
+        { n: 7,  name: "Metacrise!", desc: "De alguma maneira, os habitantes da região receberam poderes metahumanos! Isso é problema na certa." },
+        { n: 8,  name: "Vilão Aliado!", desc: "Um inimigo se junta temporariamente ao grupo (suas verdadeiras intenções são desconhecidas)." },
+        { n: 9,  name: "Um Antigo Inimigo Retorna!", desc: "De alguma forma, ele está de volta." },
+        { n: 10, name: "Viajante do Tempo!", desc: "Um viajante temporal aparece trazendo notícias bombásticas." },
+        { n: 11, name: "Portal para o Passado!", desc: "Um portal para o passado distante se abre! Ele pode cuspir dinossauros, gladiadores romanos, vikings ou sugar os Heróis para o Velho Oeste!" },
+        { n: 12, name: "Traição Heroica!", desc: "Um aliado dos Heróis se vira contra eles. O que será que está por trás disso?" },
+        { n: 13, name: "Invasão Alienígena!", desc: "Uma nave chega à Terra e faz o anúncio: vai haver uma invasão, e todos os terráqueos devem se render — Dominadores? Parademônios?" },
+        { n: 14, name: "Era uma Ilusão!", desc: "A última Cena foi uma ilusão (magia, hologramas ou manipulação de memórias)." },
+        { n: 15, name: "Era um Clone!", desc: "Algum Personagem do Editor importante se revela como um clone." },
+        { n: 16, name: "Teletransporte Involuntário!", desc: "Um tubo de explosão se abre, levando o grupo de Heróis para algum Local desconhecido." },
+        { n: 17, name: "Portal para o Futuro!", desc: "Um portal para o futuro se abre! Dele saem robôs futuristas, uma versão de outra linha do tempo de um dos Heróis ou a Legião dos Super-Heróis!" },
+        { n: 18, name: "Julgamento!", desc: "Um grupo organizado quer levar os Heróis a julgamento por crises que eles supostamente cometeram!" },
+        { n: 19, name: "Deuses na Terra!", desc: "Novos Deuses, o panteão grego ou outra divindade aparece." },
+        { n: 20, name: "Novos Poderes!", desc: "Os Heróis ganham novos Poderes até o final da Edição (à escolha do Editor)." }
+    ];
 
     const ORIGENS_INFO = {
         "Amazona": "<b>Kit:</b> Resistência Aprimorada, Superforça, Treinamento Marcial, Velocidade Sobre-Humana.<br><b>Bônus:</b> Braceletes da Submissão G1, Traço Perene, G1 em Armas Brancas ou Atirador, Irmandade (+maior Tier em Det. com outra Amazona).",
@@ -695,8 +871,113 @@
     const BILIONARIO_ITEMS = ["Base de Operações", "Fortaleza Oculta", "Veículo Especial", "Veículo Lendário"];
     const CONHECIMENTOS_LIST = ["Acadêmico","Acrobacia","Artes","Ciências Biológicas","Mundo Corporativo","Diplomacia","Engenharia","Espionagem","Estratégia","Investigação","Liderança","Medicina","Mundo do Crime","Ocultismo","Pilotagem","Psicologia","Subterfúgio","Sobrevivência","Tecnologia"];
 
+    const ORIGINAL_SELECTS = {};
     let currentTier = 'D';
     let lastDetMax = 12;
+    let isHydrating = false;
+    let saveTimer = null;
+
+    function normalizeText(str) {
+        return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+    }
+
+    function snapshotSelect(selectId) {
+        const sel = document.getElementById(selectId);
+        const items = [];
+        Array.from(sel.children).forEach(child => {
+            if (child.tagName === 'OPTGROUP') {
+                items.push({
+                    type: 'group',
+                    label: child.label,
+                    options: Array.from(child.options).map(o => ({ value: o.value, text: o.text }))
+                });
+            } else if (child.tagName === 'OPTION') {
+                items.push({ type: 'option', value: child.value, text: child.text });
+            }
+        });
+        ORIGINAL_SELECTS[selectId] = items;
+    }
+
+    function filterSelect(selectId, query) {
+        const sel = document.getElementById(selectId);
+        const q = normalizeText(query.trim());
+        const snapshot = ORIGINAL_SELECTS[selectId];
+        if (!snapshot) return;
+
+        sel.innerHTML = '';
+        let matchCount = 0;
+
+        snapshot.forEach(item => {
+            if (item.type === 'option') {
+                if (!q || item.value === '' || normalizeText(item.text).includes(q)) {
+                    const opt = document.createElement('option');
+                    opt.value = item.value;
+                    opt.text = item.text;
+                    sel.appendChild(opt);
+                }
+            } else if (item.type === 'group') {
+                const groupMatch = normalizeText(item.label).includes(q);
+                const matchingOpts = item.options.filter(o => !q || groupMatch || normalizeText(o.text).includes(q) || normalizeText(o.value).includes(q));
+                if (matchingOpts.length > 0) {
+                    const og = document.createElement('optgroup');
+                    og.label = item.label;
+                    matchingOpts.forEach(o => {
+                        const opt = document.createElement('option');
+                        opt.value = o.value;
+                        opt.text = o.text;
+                        og.appendChild(opt);
+                        matchCount++;
+                    });
+                    sel.appendChild(og);
+                }
+            }
+        });
+
+        if (q && matchCount === 1) {
+            const firstOpt = sel.querySelector('optgroup option');
+            if (firstOpt) sel.value = firstOpt.value;
+        }
+    }
+
+    // === DADO DE CRISE ===
+    function openCrisisModal() {
+        document.getElementById('crisisRoteiroMirror').innerText = document.getElementById('roteiroVal').innerText;
+        document.getElementById('crisisModalBackdrop').classList.add('open');
+    }
+
+    function closeCrisisModal() {
+        document.getElementById('crisisModalBackdrop').classList.remove('open');
+    }
+
+    function toggleCrisisState() {
+        document.getElementById('crisisBtn').classList.toggle('active');
+        scheduleAutoSave();
+    }
+
+    function rollCrisisCheck() {
+        const roteiro = parseInt(document.getElementById('roteiroVal').innerText) || 0;
+        const d6 = Math.floor(Math.random() * 6) + 1;
+        const box = document.getElementById('crisisResult');
+        if (roteiro <= 0) {
+            box.innerHTML = `🎲 <b>1d6 = ${d6}</b> vs <b>0 Pontos de Roteiro</b>.<br>Nenhum Ponto de Roteiro foi gasto ainda — a Crise não foi acionada.`;
+            return;
+        }
+        if (d6 <= roteiro) {
+            document.getElementById('crisisBtn').classList.add('active');
+            const c = CRISIS_TABLE[Math.floor(Math.random() * 20)];
+            box.innerHTML = `🚨 <b>CRISE ATIVADA!</b> (1d6 = <b>${d6}</b> ≤ ${roteiro} Pontos de Roteiro)<br><br>💥 <b>Dado de Crise (1d20 = ${c.n}): ${c.name}</b><br>${c.desc}<br><i style="color:#aaa; font-size:0.78rem;">* Nenhum Ponto de Roteiro pode ser usado até a próxima Edição.</i>`;
+            scheduleAutoSave();
+        } else {
+            box.innerHTML = `✅ <b>A salvo!</b> (1d6 = <b>${d6}</b> &gt; ${roteiro} Pontos de Roteiro). O universo aguentou... por enquanto.`;
+        }
+    }
+
+    function rollCrisisTable() {
+        const c = CRISIS_TABLE[Math.floor(Math.random() * 20)];
+        document.getElementById('crisisBtn').classList.add('active');
+        document.getElementById('crisisResult').innerHTML = `💥 <b>Dado de Crise (1d20 = ${c.n}): ${c.name}</b><br>${c.desc}`;
+        scheduleAutoSave();
+    }
 
     function setTier(btn, tier) {
         document.querySelectorAll('.tier-btn').forEach(b => b.classList.remove('active'));
@@ -708,13 +989,15 @@
         applyOriginLogic();
     }
 
-    function toggleCond(btn) { btn.classList.toggle('active'); }
+    function toggleCond(btn) { btn.classList.toggle('active'); scheduleAutoSave(); }
+    function toggleStatus(btn) { btn.classList.toggle('active'); scheduleAutoSave(); }
     
     function changeRoteiro(delta) {
         const el = document.getElementById('roteiroVal');
         let val = parseInt(el.innerText) || 0;
         val = Math.max(0, val + delta);
         el.innerText = val;
+        scheduleAutoSave();
     }
 
     function changeDet(delta) {
@@ -723,14 +1006,12 @@
         let val = parseInt(el.value) || 0;
         val = Math.max(0, Math.min(max, val + delta));
         el.value = val;
+        scheduleAutoSave();
     }
 
     function resetDet() {
         document.getElementById('det_current').value = document.getElementById('det').value;
-    }
-    
-    function toggleCrisis() {
-        document.getElementById('crisisBtn').classList.toggle('active');
+        scheduleAutoSave();
     }
 
     function updateOriginArchetypeRef() {
@@ -755,7 +1036,7 @@
         const rdInput = document.getElementById('rd');
         const tierNum = TIERS[currentTier].num;
 
-        if (origin === 'Kryptoniano') {
+        if (!isHydrating && origin === 'Kryptoniano') {
             potBonusInput.value = tierNum;
             rdInput.value = tierNum;
         }
@@ -777,6 +1058,7 @@
         if (!val) return;
         createLimitCard(val, LIMITACOES_DESC[val] || '');
         select.value = '';
+        scheduleAutoSave();
     }
 
     function createLimitCard(name, desc = '') {
@@ -784,7 +1066,7 @@
         const div = document.createElement('div');
         div.className = 'power-card limit-card';
         div.innerHTML = `
-            <button class="btn-remove" onclick="this.parentElement.remove()">✕</button>
+            <button class="btn-remove" onclick="this.parentElement.remove(); scheduleAutoSave();">✕</button>
             <div class="power-header">
                 <div class="power-name">${name}</div>
                 <div class="power-meta">Págs. 196-197</div>
@@ -802,6 +1084,13 @@
         const autoDesc = (window.DESCRICOES && window.DESCRICOES[name]) ? window.DESCRICOES[name] : '';
         createPowerCard(name, parseInt(parts[1]), parts[2], parts[3] || 'grad', containerId, autoDesc, null, isEquip, false, null, false, false, parts[4] || '');
         select.value = "";
+        if (!isEquip) {
+            document.getElementById('powerSearch').value = '';
+            filterSelect('powerSelect', '');
+        } else {
+            document.getElementById('equipSearch').value = '';
+            filterSelect('equipSelect', '');
+        }
     }
 
     function createPowerCard(name, cost, page, type, containerId, savedDesc = '', savedCost = null, isEquip = false, isFree = false, savedGrade = null, isOutOfKit = false, isPowerLimit = false, category = '') {
@@ -880,7 +1169,6 @@
         const origin = document.getElementById('origin').value;
         const arch = document.getElementById('archetype').value;
 
-        // Detecta Traços que concedem descontos automáticos
         const allPowerNames = Array.from(document.querySelectorAll('#powers-container .power-name'))
             .map(el => el.childNodes[0].nodeValue.trim());
         const hasIntelecto = allPowerNames.includes("Intelecto Brilhante");
@@ -981,7 +1269,7 @@
 
         const newDetMax = tierData.det + esp + res + detExtra;
         const detCurEl = document.getElementById('det_current');
-        if (parseInt(detCurEl.value) === lastDetMax || detCurEl.value === '') {
+        if (!isHydrating && (parseInt(detCurEl.value) === lastDetMax || detCurEl.value === '')) {
             detCurEl.value = newDetMax;
         }
         lastDetMax = newDetMax;
@@ -998,11 +1286,14 @@
             document.getElementById('init').value = agi;
             document.getElementById('initHint').innerText = '';
         }
+
+        if (!isHydrating) scheduleAutoSave();
     }
 
-    function saveSheet() {
-        const data = { inputs: {}, content: {}, powers: [], equips: [], limits: [], conditions: [], tier: '' };
-        document.querySelectorAll('input:not(.p-grade):not(.p-base-edit):not(.p-cost):not(.attr-base):not(.attr-bonus):not(.free-check):not(.out-kit-check):not(.limit-mod-check):not(#fileInput), select').forEach(el => {
+    // === SERIALIZAÇÃO UNIFICADA (JSON + AUTO-SAVE) ===
+    function getSheetData() {
+        const data = { inputs: {}, content: {}, powers: [], equips: [], limits: [], conditions: [], statuses: [], tier: '' };
+        document.querySelectorAll('input:not(.p-grade):not(.p-base-edit):not(.p-cost):not(.attr-base):not(.attr-bonus):not(.free-check):not(.out-kit-check):not(.limit-mod-check):not(#fileInput):not(.search-filter), select').forEach(el => {
             if(el.id && !['powerSelect','equipSelect','limitSelect'].includes(el.id)) data.inputs[el.id] = el.value;
         });
         const attrs = {};
@@ -1011,6 +1302,7 @@
         document.querySelectorAll('.editable-box:not(.p-desc)').forEach(el => { if(el.id) data.content[el.id] = el.innerHTML; });
         data.tier = document.getElementById('tierValue').value;
         document.querySelectorAll('.condition-btn').forEach((el, i) => { if(el.classList.contains('active')) data.conditions.push(i); });
+        document.querySelectorAll('#statusGrid .status-chip').forEach((el, i) => { if(el.classList.contains('active')) data.statuses.push(i); });
         data.roteiro = document.getElementById('roteiroVal').innerText;
         data.crisis = document.getElementById('crisisBtn').classList.contains('active');
         
@@ -1022,9 +1314,68 @@
                 desc: card.querySelector('.p-desc').innerHTML
             });
         });
+        return data;
+    }
 
+    function applySheetData(data) {
+        isHydrating = true;
+        try {
+            for (const key in data.inputs) { const el = document.getElementById(key); if(el && el.type !== 'file') el.value = data.inputs[key]; }
+            for (const key in data.content) { const el = document.getElementById(key); if(el) el.innerHTML = data.content[key]; }
+            if(data.attrs) { for (const key in data.attrs) { const el = document.getElementById(key); if(el) el.value = data.attrs[key]; } }
+            if(data.tier) {
+                const idx = ['D','C','B','A','S'].indexOf(data.tier);
+                if (idx >= 0) setTier(document.querySelectorAll('.tier-btn')[idx], data.tier);
+            }
+            if(data.roteiro !== undefined) document.getElementById('roteiroVal').innerText = data.roteiro;
+            if(data.crisis) document.getElementById('crisisBtn').classList.add('active');
+            else document.getElementById('crisisBtn').classList.remove('active');
+            
+            document.querySelectorAll('.condition-btn').forEach(el => el.classList.remove('active'));
+            if(data.conditions) data.conditions.forEach(i => { if(document.querySelectorAll('.condition-btn')[i]) document.querySelectorAll('.condition-btn')[i].classList.add('active'); });
+
+            document.querySelectorAll('#statusGrid .status-chip').forEach(el => el.classList.remove('active'));
+            if(data.statuses) data.statuses.forEach(i => { if(document.querySelectorAll('#statusGrid .status-chip')[i]) document.querySelectorAll('#statusGrid .status-chip')[i].classList.add('active'); });
+            
+            document.getElementById('powers-container').innerHTML = '';
+            if(data.powers) data.powers.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'powers-container', p.desc, p.cost, false, p.free, p.grade, p.outOfKit, p.powerLimit, p.cat));
+            
+            document.getElementById('equip-container').innerHTML = '';
+            if(data.equips) data.equips.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'equip-container', p.desc, p.cost, true, p.free, p.grade, false, false, p.cat));
+
+            document.getElementById('limits-container').innerHTML = '';
+            if(data.limits) data.limits.forEach(l => createLimitCard(l.name, l.desc));
+
+            updateOriginArchetypeRef();
+            calcPax();
+            if (data.inputs && data.inputs.det_current !== undefined) {
+                document.getElementById('det_current').value = data.inputs.det_current;
+            }
+        } finally {
+            isHydrating = false;
+        }
+    }
+
+    function scheduleAutoSave() {
+        if (isHydrating) return;
+        clearTimeout(saveTimer);
+        saveTimer = setTimeout(() => {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(getSheetData()));
+                const pill = document.getElementById('autosavePill');
+                if (pill) {
+                    pill.innerText = '✓ Salvo';
+                    pill.classList.add('saved');
+                    setTimeout(() => { pill.innerText = 'Auto-save ativo'; pill.classList.remove('saved'); }, 1500);
+                }
+            } catch (e) { console.warn('Auto-save falhou:', e); }
+        }, 300);
+    }
+
+    function saveSheet() {
+        const data = getSheetData();
         const name = document.getElementById('heroName').value || 'heroi';
-        const blob = new Blob([JSON.stringify(data)], {type: 'application/json'});
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type: 'application/json'});
         const link = document.createElement('a');
         link.href = URL.createObjectURL(blob);
         link.download = `${name}_JLU.json`;
@@ -1060,38 +1411,42 @@
         reader.onload = function(e) {
             try {
                 const data = JSON.parse(e.target.result);
-                for (const key in data.inputs) { const el = document.getElementById(key); if(el && el.type !== 'file') el.value = data.inputs[key]; }
-                for (const key in data.content) { const el = document.getElementById(key); if(el) el.innerHTML = data.content[key]; }
-                if(data.attrs) { for (const key in data.attrs) { const el = document.getElementById(key); if(el) el.value = data.attrs[key]; } }
-                if(data.tier) setTier(document.querySelectorAll('.tier-btn')[['D','C','B','A','S'].indexOf(data.tier)], data.tier);
-                if(data.roteiro) document.getElementById('roteiroVal').innerText = data.roteiro;
-                if(data.crisis) document.getElementById('crisisBtn').classList.add('active');
-                else document.getElementById('crisisBtn').classList.remove('active');
-                
-                document.querySelectorAll('.condition-btn').forEach(el => el.classList.remove('active'));
-                if(data.conditions) data.conditions.forEach(i => { if(document.querySelectorAll('.condition-btn')[i]) document.querySelectorAll('.condition-btn')[i].classList.add('active'); });
-                
-                document.getElementById('powers-container').innerHTML = '';
-                if(data.powers) data.powers.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'powers-container', p.desc, p.cost, false, p.free, p.grade, p.outOfKit, p.powerLimit, p.cat));
-                
-                document.getElementById('equip-container').innerHTML = '';
-                if(data.equips) data.equips.forEach(p => createPowerCard(p.name, parseInt(p.base), p.page, p.type, 'equip-container', p.desc, p.cost, true, p.free, p.grade, false, false, p.cat));
-
-                document.getElementById('limits-container').innerHTML = '';
-                if(data.limits) data.limits.forEach(l => createLimitCard(l.name, l.desc));
-
-                updateOriginArchetypeRef();
-                calcPax();
-                if (data.inputs && data.inputs.det_current !== undefined) {
-                    document.getElementById('det_current').value = data.inputs.det_current;
-                }
+                applySheetData(data);
+                scheduleAutoSave();
             } catch (err) { console.error(err); alert('Erro ao ler arquivo: ' + err.message); }
         };
         reader.readAsText(file);
         input.value = '';
     }
-    
-    window.onload = () => { updateOriginArchetypeRef(); calcPax(); };
+
+    function clearSheet() {
+        if (!confirm('Deseja limpar toda a ficha atual para criar um novo herói? (O auto-save local será apagado.)')) return;
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+    }
+
+    // Monitora edições de texto e inputs para disparar o auto-save
+    document.addEventListener('input', (e) => {
+        if (e.target.classList.contains('search-filter') || e.target.id === 'fileInput') return;
+        scheduleAutoSave();
+    });
+    document.addEventListener('change', (e) => {
+        if (['powerSelect','equipSelect','limitSelect','fileInput'].includes(e.target.id)) return;
+        scheduleAutoSave();
+    });
+
+    window.onload = () => {
+        snapshotSelect('powerSelect');
+        snapshotSelect('equipSelect');
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+            try { applySheetData(JSON.parse(saved)); }
+            catch (e) { console.warn('Erro ao restaurar auto-save:', e); updateOriginArchetypeRef(); calcPax(); }
+        } else {
+            updateOriginArchetypeRef();
+            calcPax();
+        }
+    };
 </script>
 
 </body>
