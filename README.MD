@@ -33,7 +33,7 @@ Desenvolvida como uma **Single Page Application (SPA)**, esta ferramenta funcion
 ## 🚀 Como Usar Online
 
 Acesse a versão mais recente hospedada no GitHub Pages:
-🔗 **[Clique aqui para abrir a Ficha](https://yuyukiin.github.io/ficha-editavel-justice-league-unlimited-rpg/)**
+🔗 **[Clique aqui para abrir a Ficha](https://lande32.github.io/ficha-editavel-justice-league-unlimited-rpg/)**
 
 *(Nota: Certifique-se de ativar o GitHub Pages nas configurações do seu repositório)*
 
